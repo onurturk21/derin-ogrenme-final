@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="tr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Derin Öğrenme · Finale hazırlık</title>
+<style>
+*{box-sizing:border-box} :root{--side:clamp(251px,20vw,300px);--top:76px;--pad:clamp(28px,3.2vw,56px)}body{margin:0;background:var(--bg);font:16px/1.5 'Segoe UI',Arial,sans-serif;color:var(--ink);min-width:940px}button,a,input{font:inherit}button{border:0;cursor:pointer;color:inherit;background:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:10px;transition:background .15s,border-color .15s,box-shadow .15s}button:disabled{cursor:default;opacity:.42}button:not(:disabled):hover{background:var(--hover)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}button:active:not(:disabled){transform:translateY(1px)}
+svg.ico{width:20px;height:20px;flex:none;vertical-align:middle}b,strong{font-weight:600}h1,h2,p,h3{margin:0}a{color:var(--teal)}aside,header{background:var(--panel);position:fixed;z-index:2}aside{width:var(--side);left:0;inset-block:0;border-right:1px solid var(--line);display:flex;flex-direction:column;overflow-y:auto}header{left:var(--side);right:0;top:0;display:flex;align-items:center;padding:0 clamp(22px,3vw,52px);gap:14px;height:var(--top);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:13px;padding:0 23px;min-height:var(--top);border-bottom:1px solid var(--line);line-height:1.25;letter-spacing:-.55px;font-size:19px;font-weight:720}.brand small{display:block;color:var(--muted);font-size:13px;font-weight:500;letter-spacing:.1px;margin-top:3px}.logo{width:41px;height:41px}
+.nav{padding:26px 15px 0}.nav+ .nav{padding-top:28px}.cap,.eyebrow{text-transform:uppercase;font-weight:700;font-size:11.5px;letter-spacing:1.45px;color:var(--muted);display:flex;align-items:center;gap:8px}.cap{margin:0 13px 13px}.nav button{width:100%;justify-content:flex-start;padding:13px 12px;text-align:left;gap:11px;font-size:14.5px;font-weight:550;line-height:1.35;min-height:48px;color:var(--copy);margin-bottom:5px;position:relative}.nav .num{background:var(--surface);border-radius:8px;display:grid;place-items:center;min-width:29px;height:29px;font-size:13px;font-weight:600;color:var(--muted)}.nav .active{color:var(--teal);background:var(--pale);font-weight:600}.nav .active .num{background:var(--teal);color:var(--panel)}.nav button.active:hover{background:var(--hover)}.nav button .ico{width:19px;color:var(--muted)}.nav button .num .ico{color:inherit}.count{font-size:12px;font-variant-numeric:tabular-nums;background:var(--surface);border-radius:7px;min-width:25px;height:23px;display:grid;place-items:center;margin-left:auto;color:var(--muted)}.red{color:var(--red)!important}.count.red{background:var(--bad)}
+.bottom{margin-top:auto;padding:30px 26px 21px;font-size:14px}.between{display:flex;align-items:center;justify-content:space-between;gap:12px}.track{height:7px;background:var(--surface);border-radius:10px;margin:11px 0 8px;overflow:hidden}.track i,.meter i{display:block;background:var(--teal);height:100%;border-radius:8px;transition:width .25s}.bottom small{display:flex;color:var(--muted);align-items:center;gap:6px;font-size:12px}.bottom small svg.ico{width:16px}.info{border-top:1px solid var(--line);padding:12px 15px}.info button{font-size:14px;color:var(--muted);padding:10px;width:100%;justify-content:flex-start}
+.teal{color:var(--teal)}.iconbtn,.iconplain{width:38px;height:38px;flex:none;color:var(--muted)}.iconbtn{border:1px solid var(--line)}.iconbtn.marked{background:var(--pale);color:var(--teal);border-color:var(--hi)}.marked svg{fill:currentColor}.vr{height:23px;width:1px;background:var(--line)}.crumb{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--muted);white-space:nowrap}.crumb button{font-weight:600;color:var(--ink);padding:8px}.crumb .ico{width:16px}.spacer{flex:1}.tool{font-weight:600;color:var(--copy);font-size:14px;padding:9px 12px;border:1px solid var(--line);background:var(--panel);white-space:nowrap}.tool .ico{width:18px}.fx{font:italic bold 19px/1 Georgia;color:var(--teal)}
+main{margin-left:var(--side);padding:calc(var(--top) + clamp(24px,4.6vh,60px)) 4vw 27px;display:flex;align-items:center;flex-direction:column}main>div{width:min(100%,1080px)}body.wide{--side:0px}body.wide aside{display:none}.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:0 6px 24px #18304b06,0 2px 4px #18304b03;padding:clamp(25px,3.8vh,42px) var(--pad) clamp(28px,4.7vh,48px);display:flex;flex-direction:column;gap:clamp(17px,2.8vh,30px)}
+.eyebrow{color:var(--teal);font-size:12px;gap:9px;letter-spacing:1.4px}.eyebrow .ico{width:19px}.priority{background:var(--bad);border-radius:7px;padding:5px 9px;color:var(--red);letter-spacing:.1px;font-size:13px;font-weight:600;text-transform:none}.priority .ico{width:15px;height:16px}.eyebrow small{font-size:12px;color:var(--muted);letter-spacing:.7px}.card h1{font-size:clamp(32px,2.7vw,44px);letter-spacing:-1.25px;font-weight:720;line-height:1.18;margin:7px 0 12px;text-wrap:balance;outline:none}.lead{font-size:clamp(17px,1.26vw,20px);color:var(--copy);line-height:1.6;text-wrap:pretty}.lead b{color:var(--ink)}.hint{border:1px solid var(--line);border-radius:13px;padding:15px 19px;display:flex;gap:13px;background:var(--pale);align-items:flex-start;font-size:16px;line-height:1.48;color:var(--copy)}.hint .ico{color:var(--teal);width:23px;height:23px;margin-top:1px}.hint strong{display:block;color:var(--teal);font-size:15px;margin-bottom:3px}.hint.solve{background:var(--good);border-color:var(--goodline);color:var(--ok)}.solve strong,.solve .ico{color:var(--teal)}
+.rows,.lab,.flowbox,.work{border:1px solid var(--line);border-radius:15px;overflow:hidden}.row,.actions,.tabs{display:flex;align-items:center;gap:9px}.word,.chip{padding:7px 14px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--copy)}
+.primary,.outline,.soft{font-size:15px;font-weight:600;padding:11px 19px;border-radius:10px;min-height:44px}.primary{background:var(--teal);color:var(--panel);border:1px solid var(--teal);box-shadow:0 3px 6px #116b6017}.primary:not(:disabled):hover{background:var(--hover)}.outline{border:1px solid var(--line);background:var(--panel);color:var(--copy)}.soft{color:var(--teal);border:1px solid var(--hi);background:var(--pale)}.soft:not(:disabled):hover{background:var(--hover)}.navline{padding:23px 1px 0}.navline>button{min-width:127px}.steps{display:flex;align-items:center;gap:14px;font-weight:600;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}.steps button{padding:7px 10px}.steps b{color:var(--ink)}.segments{display:flex;gap:5px}.segments i{height:6px;width:clamp(9px,1.31vw,21px);background:var(--surface);border-radius:7px}.segments i.on{background:var(--teal)}.segments i.past{background:var(--teal)}.steps .ico{height:18px}.under{text-align:center;color:var(--muted);font-size:13px;margin-top:15px}
+.rows>div{display:grid;grid-template-columns:23% 1fr;align-items:center;line-height:1.52;font-size:16.5px;background:var(--panel)}.rows>div+div{border-top:1px solid var(--line)}.rows b{align-self:stretch;display:flex;align-items:center;padding:18px;color:var(--teal);background:var(--pale)}.rows span{padding:18px 22px;color:var(--copy)}.rows>div:nth-child(even) b{background:var(--pale)}
+.flowbox,.lab{padding:24px;background:var(--surface)}.flowbox{min-height:225px;display:flex;align-items:center;justify-content:center;gap:10px;background:radial-gradient(var(--line) 1px,transparent 1px) 0 0/17px 17px,var(--surface)}.node{align-self:stretch;flex:1;background:var(--panel);border:1px solid var(--line);border-radius:13px;text-align:center;padding:19px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:15px;color:var(--copy);line-height:1.45;box-shadow:0 2px 4px #304b7006}.node b{font-size:17px;color:var(--ink)}.node .ico{color:var(--teal);width:29px;height:29px}.node:last-child{background:var(--pale);border-color:var(--hi)}.node:last-child b,.node:last-child svg{color:var(--teal)}.flowbox>.ico,.lab>.ico{color:var(--muted)}.math{background:var(--pale);color:var(--panel);text-align:center;padding:21px 10px;font:clamp(21px,1.76vw,29px)/1.45 'Cambria Math',Georgia,serif;border-radius:14px;letter-spacing:.25px}.math sub{font-size:.65em;color:var(--teal)}
+.lab{display:flex;flex-direction:column;gap:18px;color:var(--copy)}.lab .rows>div{font-size:15px}.lab .rows span,.lab .rows b{padding:11px 15px}.lab p{font-size:16px}.lab small,.muted{color:var(--muted)}.tabs button,.chip{border:1px solid var(--line);font-size:15px;padding:9px 14px;background:var(--panel);font-weight:600}.tabs button.sel,.chip.sel,.word.sel{color:var(--panel);background:var(--teal);border-color:var(--teal)}.tabs button.passed{color:var(--teal);background:var(--pale)}.lab .row,.lab .tabs{justify-content:center}.lab .word{font-size:18px;font-weight:600;text-align:center}.meter{width:100%;height:11px;background:var(--surface);border-radius:8px}.attgrid{display:grid;grid-template-columns:1fr minmax(100px,3.4fr) 1.7fr;align-items:center;gap:11px 20px;font-variant-numeric:tabular-nums}.attgrid small{font-weight:600}.res{background:var(--pale);border-radius:10px;padding:10px 14px;color:var(--teal);text-align:center;font-weight:600}.matrix{display:flex;align-items:center;justify-content:space-evenly;text-align:center;gap:15px}.pix{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;width:clamp(105px,10vw,160px);margin:9px auto;background:var(--panel);padding:6px;border:1px solid var(--line);border-radius:9px}.pix i{aspect-ratio:1;border-radius:1.5px}.lab input{accent-color:var(--teal);width:100%;cursor:pointer}.lab h3{text-align:center;font-size:18px}.box{display:flex;gap:15px;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:19px}.box .ico{color:var(--muted)}.half{flex:1;text-align:center}.half b{display:block;font-size:21px}.hour{width:92%;height:166px;display:block;margin:auto}.hour circle{fill:var(--teal)}.hour line{stroke:var(--hi);stroke-width:1.1}
+.quiz h1{font-size:clamp(23px,2vw,32px);line-height:1.34}.options{display:grid;gap:10px}.opt{display:flex;gap:15px;border:1px solid var(--line);padding:14px 17px;border-radius:12px;justify-content:flex-start;text-align:left;line-height:1.44;font-size:16px;font-weight:550}.opt:not(:disabled):hover{border-color:var(--hi);background:var(--pale)}.letter{display:grid;place-items:center;width:32px;flex:none;height:32px;background:var(--surface);border-radius:8px;color:var(--copy);font-weight:600}.opt:disabled{opacity:1}.opt small{display:block;font-size:14px;color:var(--copy);margin-top:2px;font-weight:400}.opt.right{background:var(--good);border-color:var(--goodline)}.opt.wrong{background:var(--bad);border-color:var(--badline)}.right .letter{background:var(--ok);color:var(--panel)}.wrong .letter{background:var(--red);color:var(--panel)}.verdict{font-weight:600;display:flex;gap:8px;align-items:center}.opt .ico{margin-left:auto}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.stat{border:1px solid var(--line);background:var(--surface);border-radius:15px;padding:24px}.stat b{display:block;font-size:33px}.list{display:grid;gap:8px}.list button{border:1px solid var(--line);padding:13px 15px;justify-content:space-between;text-align:left;font-weight:550;line-height:1.4}.list .current{border-color:var(--hi);color:var(--teal);background:var(--pale)}.list small{font-size:13px;display:block;color:var(--muted);margin-top:4px;font-weight:450}.list .ico{flex:none}.wrap{flex-wrap:wrap}.score{display:flex;gap:8px;flex-wrap:wrap}.score button{height:37px;min-width:38px;padding:6px;background:var(--surface);font-size:14px;font-weight:600}.score .miss{background:var(--bad);color:var(--red)}.score .ok{color:var(--ok);background:var(--good)}
+dialog{border:none;border-radius:20px;padding:0;width:min(620px,85vw);max-height:85vh;color:var(--ink);box-shadow:0 20px 100px #152c4954}dialog::backdrop{background:#15263d66;backdrop-filter:blur(3px)}.dhead{position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--line);padding:17px 24px;z-index:5}.dhead h2{font-size:21px}.dbody{padding:20px 25px 28px;display:grid;gap:15px}.dbody p{font-size:15px;color:var(--copy)}.dbody h3{font-size:17px;margin-top:6px}.dbody .list button{font-size:15px}.dbody details summary{cursor:pointer;font-weight:600;color:var(--teal)}.dbody details p{margin-top:9px}.dbody a{display:inline-block;margin:6px 8px 0 0}.dbody .math{font-size:19px;padding:12px 6px}.dbody .list button small.form{font:18px 'Cambria Math',serif;color:var(--teal)}.card{animation:appear .2s ease-out}@keyframes appear{from{opacity:.7;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:1170px){:root{--side:230px;--pad:25px}.brand{padding-left:16px;font-size:17px;gap:10px}.nav{padding-inline:9px}.nav button{font-size:14px;padding:10px 9px;gap:9px}.tool{padding:8px;font-size:13px}header{gap:7px;padding:0 18px}.crumb{font-size:14px;gap:4px}.crumb>span,.crumb>svg{display:none}main{padding-inline:2.6vw}.tabs{gap:6px}.tabs button{padding:8px 10px}.flowbox{gap:5px;padding:13px}.node{padding:12px 8px;font-size:14px}.lab{padding:16px}.segments{gap:3px}.segments i{width:10px}.box{gap:8px}.lab .word{font-size:16px}.opt{font-size:15px}.math{font-size:20px}}
+@media(max-height:830px){:root{--top:64px}.nav{padding-top:20px}.nav + .nav{padding-top:15px}.cap{margin-bottom:9px}.nav button{padding-block:9px;margin-bottom:3px;min-height:42px}.bottom{padding-block:15px}.info{padding-block:5px}main{padding-block:calc(var(--top) + 22px) 18px}.card{gap:17px;padding-block:22px 25px}.card h1{font-size:33px;margin:4px 0 8px}.quiz h1{font-size:25px}.lead{font-size:17px;line-height:1.48}.hint{padding:11px 16px;font-size:15px}.hint strong{margin-bottom:1px}.navline{padding-top:16px}.rows span,.rows b{padding:13px 17px}.lab{gap:14px;padding:16px 21px}.math{padding-block:14px}.flowbox{min-height:180px;padding:17px}.opt{padding-block:10px}.under{margin-top:9px}}
+.lab input{width:calc(100% - 6px)}#app.tight .card{gap:15px;padding-block:20px}#app.tight .card h1{margin-block:4px 8px;font-size:32px}#app.tight .card.quiz h1{font-size:24px}#app.tight .lead{font-size:17px;line-height:1.48}#app.tight .rows b,#app.tight .rows span{padding:12px 16px;font-size:16px}#app.tight .hint{padding-block:10px;font-size:15px}#app.tight .lab{gap:12px;padding:15px 18px}#app.tight .hour{height:132px}#app.tight .pix{width:115px;margin-block:5px}#app.tight .navline{padding-top:14px}#app.tight .math{padding-block:13px}#app.tight .tabs button{padding:7px 12px}#app.tight .lab .rows :is(b,span){padding:9px 13px;font-size:15px}#app.tight .opt{padding:9px 15px}#app.short .card{gap:12px;padding-block:15px}#app.short .card h1{font-size:28px}#app.short .card.quiz h1{font-size:22px}#app.short .lead{font-size:16px}#app.short .hint strong{display:inline;margin-right:9px}#app.short .rows :is(b,span){padding:9px 14px;font-size:15px}#app.short .lab{gap:10px;padding:12px 16px}#app.short .hour{height:117px}#app.short .box{padding:12px}#app.short .attgrid{row-gap:6px}#app.short .pix{width:104px}#app.short .opt{padding-block:7px}#app.short .opt small{font-size:13.5px}main{padding-bottom:10px}.score:has(button:nth-child(11)){display:grid;grid-template-columns:repeat(10,minmax(0,1fr))}.score:has(button:nth-child(11)) button{width:100%}@media(max-height:745px){.nav{padding-top:15px}.nav+.nav{padding-top:10px}.nav button{padding-block:7px}.bottom{padding-block:10px}#app.short .lab small{line-height:1.28}#app.short .pix{width:96px}#app.short .hint{line-height:1.37}#app.short .res{padding-block:7px}}/* Calm, low-luminance study surfaces */
+:root{
+ color-scheme:dark;
+ --bg:#181c1b;--panel:#1e2322;--nav-bg:#1b201f;--surface:#242a28;--hover:#2b3330;--outline:#404945;--line:#323936;
+ --ink:#dedfd8;--copy:#c4cbc6;--muted:#a7b1ac;--dim:#9fa9a3;--teal:#adcfbd;--accent:#a1c7b4;--pale:#2b3933;--hi:#3b5147;--on:#192a23;
+ --red:#e0aaa3;--bad:#372b29;--badline:#78514d;--ok:#a8ceb6;--good:#283a31;--goodline:#486856;
+ --grid:#3a4340;--plot:#accfbc;--plotfill:#86b89e;--cyan:#dabf9d;--wire:#495b53;--btn:#acc9b9;--btnhover:#bdd4c7;--overlay:#0f1312b8;
+ --mono:'Cascadia Mono',Consolas,'Courier New',monospace;--top:72px;--side:clamp(255px,20vw,298px)
+}
+:root[data-theme="light"]{
+ color-scheme:light;
+ --bg:#f1f2ec;--panel:#f8f9f4;--nav-bg:#e9ede6;--surface:#e9eee9;--hover:#e1e8e1;--outline:#c2cec6;--line:#d3ddd4;
+ --ink:#222d28;--copy:#3c4c44;--muted:#54645d;--dim:#5c6d64;--teal:#3d6a57;--accent:#507863;--pale:#dae9de;--hi:#c7dbca;--on:#fff;
+ --red:#984c44;--bad:#f4e6e1;--badline:#d7b0a6;--ok:#38644b;--good:#dceade;--goodline:#85b095;
+ --grid:#d5ded6;--plot:#507863;--plotfill:#88b59b;--cyan:#885c32;--wire:#a3b6aa;--btn:#385f50;--btnhover:#274c3f;--overlay:#1f332966
+}
+html{background:var(--bg)}
+body{font-family:'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;letter-spacing:.001em}
+::selection{background:var(--hi);color:var(--ink)}
+:focus-visible{outline-color:var(--accent)!important}
+aside{background:var(--nav-bg);scrollbar-width:thin;scrollbar-color:var(--outline) transparent}
+header{background:var(--bg);gap:11px;padding-inline:clamp(20px,3.1vw,58px)}
+.brand{gap:13px;font-weight:620;letter-spacing:-.4px;font-size:18px;line-height:1.16;padding-left:24px}
+.logo{width:33px;height:36px;color:var(--teal)}
+.brand small{font-size:12px;font-weight:400;color:var(--muted);margin-top:4px;letter-spacing:.25px}
+.cap,.eyebrow{font-size:11px;letter-spacing:1.55px;font-weight:600}
+.cap{color:var(--dim);margin:0 12px 14px}
+.nav{padding:31px 14px 0}
+.nav+.nav{margin:22px 14px 0;padding:26px 0 0;border-top:1px solid var(--line)}
+.nav button{font-size:14px;font-weight:470;color:var(--copy);gap:12px;border-radius:7px;min-height:45px;padding:12px;margin-bottom:3px}
+.nav .num{min-width:21px;height:20px;color:var(--dim);font:13px var(--mono);letter-spacing:.4px;background:none}
+.nav button.active,.nav button.active:hover{background:var(--pale);color:var(--teal);font-weight:600}
+.nav button.active .num{background:none;color:var(--teal)}
+.nav button.active:before{content:"";width:3px;position:absolute;left:0;top:25%;height:50%;background:var(--teal);border-radius:4px}
+.nav button .ico,.info button .ico{width:18px;color:var(--muted);stroke-width:1.6}
+.nav button.active .ico{color:var(--teal)}
+.count,.count.red{background:none;min-width:0;font:13px var(--mono);color:var(--muted)}
+.bottom{padding-inline:26px;font-size:13px;color:var(--copy)}
+.bottom b{font-weight:550}.bottom .teal{font:13px var(--mono)}
+.track{height:4px;margin:12px 0 10px;background:var(--outline)}
+.track i,.meter i{background:var(--accent)}
+.bottom small{font-size:12px}
+.bottom small .ico{color:var(--ok)}
+.info button{font-size:13px;border-radius:6px}
+.crumb{font-size:14px;gap:7px}
+.crumb button{font-weight:500;color:var(--copy);padding:7px;border-radius:6px}
+.crumb .ico{color:var(--dim);width:15px}
+.iconplain,.iconbtn,.tool{background:none;border:1px solid transparent;color:var(--muted);border-radius:7px}
+.iconplain:hover,.iconbtn:hover,.tool:hover{color:var(--ink)}
+.iconbtn.marked{border-color:transparent}
+.tool{font-size:14px;font-weight:500;color:var(--copy);padding:8px 11px;gap:8px}
+main{padding-inline:clamp(38px,5.1vw,100px);padding-top:calc(var(--top) + clamp(30px,5.6vh,74px));padding-bottom:12px}
+main>div{width:min(100%,1040px)}
+.card,#app.tight .card,#app.short .card{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;gap:clamp(20px,3.2vh,34px)}
+.card{animation:none}
+.eyebrow{font-size:11.5px;color:var(--teal);letter-spacing:1.7px;gap:10px}
+.eyebrow svg.ico{width:17px;stroke-width:1.8}
+.priority{background:none;border-radius:5px;padding:4px 8px;letter-spacing:.25px;color:var(--red);font-size:12.5px;font-weight:550;gap:6px}
+.card h1{font-size:clamp(34px,2.85vw,46px);font-weight:600;letter-spacing:-1.2px;margin:11px 0 14px;line-height:1.23}
+.lead{font-size:clamp(17px,1.29vw,20px);color:var(--copy);line-height:1.62;font-weight:400;text-wrap:pretty;max-width:94ch}
+.lead b,b,strong{font-weight:600}
+.hint,.hint.solve{color:var(--copy);background:transparent;border:none;border-left:2px solid var(--accent);border-radius:0;padding:1px 0 1px 18px;gap:0;font-size:16.5px;line-height:1.54}
+.hint.solve{border-color:var(--ok)}
+.hint .ico{display:none}
+.hint strong{font-weight:600;color:var(--teal);font-size:14px;margin-bottom:4px;letter-spacing:.12px}
+.hint.solve strong{color:var(--ok)}
+.navline{margin-top:clamp(22px,3.8vh,46px);border-top:1px solid var(--line);padding-top:22px}
+.primary,.outline,.soft{font-size:14px;font-weight:550;min-height:42px;padding:10px 17px;border-radius:7px;box-shadow:none}
+.primary,.tabs button.sel,.word.sel,.chip.sel{color:var(--on);border-color:var(--btn);background:var(--btn)}
+.primary:not(:disabled):hover,.tabs button.sel:not(:disabled):hover{background:var(--btnhover);border-color:var(--btnhover)}
+.outline,.soft{background:transparent;color:var(--copy);border-color:var(--outline)}
+.soft{color:var(--teal)}.soft:not(:disabled):hover{background:var(--pale)}
+.navline>button{min-width:120px}.navline .ico,.actions .ico,.soft .ico{width:17px;height:17px}
+button:disabled{opacity:.49}
+.steps{font-size:13px;color:var(--muted);gap:12px;font-variant-numeric:tabular-nums}
+.steps button{font-weight:450}.steps b{font-weight:600}
+.segments{gap:4px}.segments i{background:var(--outline);height:4px;border-radius:1px}.segments i.past{background:var(--accent);opacity:.55}.segments i.on{background:var(--accent)}
+.rows,.flowbox,.lab,.math,.signal{border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.rows>div,.rows>div:nth-child(even) b,.rows b{background:transparent;color:var(--copy)}
+.rows>div b,.rows>div:nth-child(even) b{color:var(--teal);font-weight:560;padding-left:22px;background:color-mix(in srgb,var(--panel),var(--teal) 3%)}
+.rows span{line-height:1.58;color:var(--copy)}
+.flowbox{gap:16px}
+.node,.node:last-child{background:var(--surface);box-shadow:none;border:1px solid var(--line);border-radius:9px;color:var(--copy);font-size:16px}
+.node b{color:var(--ink);font-weight:550}
+.node .ico{color:var(--muted);stroke-width:1.4;width:25px}
+.node:last-child{background:var(--pale);border-color:var(--hi)}
+.math{font-size:clamp(21px,1.75vw,29px);background:var(--pale);color:var(--ink);border:1px solid var(--hi);border-radius:9px}
+.math sub{color:var(--teal)}
+.tabs button,.word,.chip,.box,.res,.pix{border-radius:7px}
+.tabs button,.box,.word,.chip,.pix{border-color:var(--outline);color:var(--copy);font-weight:500;background:var(--surface)}
+.tabs button.passed{color:var(--teal);background:var(--pale);border-color:var(--hi)}
+.tabs button.sel,.word.sel,.chip.sel{background:var(--btn);color:var(--on);font-weight:600}
+.res{color:var(--teal);background:var(--pale);font-weight:530}
+.lab .rows b{padding-left:15px}
+.lab .rows span{background:var(--nav-bg)}
+.lab .word{font-weight:550;font-size:17px}
+.lab small{font-size:13px}
+.hour line{stroke:var(--wire)}.hour text{fill:var(--copy)}
+.hour circle{stroke:var(--panel);stroke-width:1.1}
+.lab h3{font-weight:550}
+.meter{height:9px;background:var(--outline)}
+.half b{font-family:var(--mono);font-size:21px;font-weight:500;color:var(--teal)}
+input[type=range]{height:12px;margin:7px 0}
+.quiz h1{font-size:clamp(24px,2vw,32px);line-height:1.4;letter-spacing:-.6px}
+.opt,.list button,.stat{border:1px solid var(--line);background:var(--panel);border-radius:9px;font-weight:500;color:var(--ink)}
+.opt:not(:disabled):hover,.list .current{background:var(--pale);border-color:var(--accent)}
+.letter,.score button{background:var(--surface);color:var(--copy);border-radius:6px;font-family:var(--mono);font-weight:500}
+.opt.right,.score .ok{background:var(--good);border-color:var(--goodline)}
+.opt.wrong,.score .miss{background:var(--bad);border-color:var(--badline)}
+.opt .letter{border:1px solid var(--outline)}
+.right .letter,.wrong .letter{border-color:transparent;color:var(--on)}
+.right .letter{background:var(--ok)}.wrong .letter{background:var(--red)}
+.opt .ico.teal,.verdict.teal,.stat .teal,.score .ok{color:var(--ok)}
+.opt small{color:var(--copy);line-height:1.45}
+.verdict{font-weight:530}
+dialog,.dhead{background:var(--panel);color:var(--ink)}
+dialog{border-radius:13px;border:1px solid var(--outline);box-shadow:0 12px 60px #10161244;scrollbar-color:var(--outline) var(--panel)}
+dialog::backdrop{background:var(--overlay);backdrop-filter:blur(4px)}
+.dhead h2,.dbody h3{font-weight:600}.dbody .list button{background:var(--surface);border-radius:7px}
+.dbody .list button:hover{background:var(--hover)}
+.dbody p{color:var(--copy);line-height:1.6}.dbody .list button.current{background:var(--pale);border-color:var(--accent)}
+.signal{padding:21px 26px 18px;position:relative}
+.signal-title{font-size:16px;font-weight:560;letter-spacing:.05px;display:flex;align-items:center;gap:10px}
+.signal-title svg{color:var(--teal);width:20px}
+.signal-title small,.measurement{color:var(--muted);font-weight:400;font-size:13px}
+.signal-title small{margin-left:4px;border-left:1px solid var(--outline);padding-left:14px}
+.signal .soft{color:var(--copy);border-color:var(--outline);font-size:13.5px;font-weight:500;min-height:36px;padding:7px 13px;gap:8px}
+.signal .soft .ico{color:var(--teal)}
+.plot{height:clamp(162px,24vh,262px);width:100%;margin:16px 0 12px;position:relative;display:block}
+.plot svg{width:100%;height:100%;overflow:visible;display:block}
+.plot text{font-family:var(--mono);font-size:12px;fill:var(--muted);letter-spacing:.2px}
+.plot .grid{stroke:var(--grid);stroke-width:1;stroke-dasharray:4 5}
+.plot .trace{stroke:var(--plot);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.plot .point{stroke:var(--plot);stroke-width:2;fill:var(--panel)}
+.plot .selected .point{fill:var(--plot);stroke:var(--plot);stroke-width:2}
+.plot .guide{fill:none;stroke:var(--plot);opacity:.5;stroke-dasharray:3 4}
+.plot .spike{fill:var(--plot);opacity:.14}
+.plot .selection{fill:var(--ink);font-size:13px;font-weight:600}
+.plot .pin{cursor:crosshair;outline:none}
+.plot .pin:focus-visible{outline:none!important}
+.plot .pin:not(.selected) .detail{display:none}
+.plot text.time{font-size:12px}
+.measurement{border-top:1px solid var(--line);padding-top:14px;display:flex;align-items:center;gap:15px;font-size:14px}
+.measurement b{color:var(--teal);display:inline-flex;align-items:center;gap:6px;letter-spacing:.1px;font-weight:600;font-variant-numeric:tabular-nums}
+.measurement b .ico{width:18px}
+.measurement .change{color:var(--copy);font-variant-numeric:tabular-nums}
+.measurement .stamp{margin-left:auto;font-variant-numeric:tabular-nums}
+#app.tight .card{gap:18px}
+#app.tight .hint,#app.short .hint{padding-block:0}
+#app.tight .navline{margin-top:18px;padding-top:16px}
+#app.short .card{gap:14px}
+#app.short .navline{margin-top:14px;padding-top:12px}
+#app.short .plot{height:145px}
+#app.short .signal{padding-block:14px}
+@media(max-width:1160px){
+:root{--side:232px}
+.brand{padding-left:17px}.nav{padding-inline:10px}.nav+.nav{padding-inline:0;margin-inline:10px}
+.nav button{font-size:13.5px;gap:8px;padding-inline:8px}
+header{padding-inline:14px;gap:5px}.tool{font-size:13px;padding-inline:7px}
+main{padding-inline:3.2vw}.flowbox{gap:7px}.node,.node:last-child{font-size:14px}.signal{padding-inline:17px}
+.measurement{gap:12px;font-size:13px}.signal-title small{font-size:12px}
+.plot text.time{font-size:11px}.plot text{font-size:11px}
+}
+@media(max-height:830px){
+:root{--top:62px}
+main{padding-top:calc(var(--top) + 26px)}
+.nav{padding-top:22px}.nav+.nav{margin-top:15px;padding-top:20px}.cap{margin-bottom:10px}
+.nav button{padding-block:10px;min-height:41px}
+.bottom{padding-bottom:16px}
+.card{gap:20px}.lead{font-size:17px;line-height:1.5}
+.card h1{font-size:34px;margin-block:6px 10px}.card.quiz h1{font-size:25px}
+.navline{padding-top:18px;margin-top:23px}
+.signal{padding-block:17px 15px}.plot{height:clamp(145px,23vh,188px);margin-block:14px 10px}
+.measurement{padding-top:12px}
+.hint{font-size:16px}
+}
+@media(max-height:750px){:root{--top:59px}.nav{padding-top:15px}.nav+.nav{margin-top:12px;padding-top:16px}.nav button{padding-block:8px;min-height:38px}.bottom{padding-block:8px}main{padding-top:calc(var(--top) + 20px)}.card{gap:18px}.navline{margin-top:19px;padding-top:16px}}
+
+:root{--comfort:#d6c3a7}
+:root[data-theme="light"]{--comfort:#795c3e}
+html{scrollbar-color:var(--outline) var(--bg)}
+.card h1{font-weight:570}
+.hint:not(.solve){border-left-color:var(--comfort)}
+.hint:not(.solve) strong{color:var(--comfort)}
+.lead{max-width:84ch;text-wrap:pretty;line-height:1.62}
+.lead b{font-weight:600}
+.signal .plot .spike{opacity:.09}
+.plot .trace{stroke-width:2.25}
+.plot .selection{fill:var(--copy)}
+.signal-title{color:var(--ink)}
+.math{background:var(--panel);border-color:var(--line)}
+.font-size-toggle{font:500 17px 'Segoe UI',sans-serif;letter-spacing:-.6px;color:var(--muted)}
+.font-size-toggle[aria-pressed=true]{color:var(--teal);background:var(--pale)}
+.tabs button.sel,.tabs button.sel:not(:disabled):hover,.word.sel,.chip.sel{background:var(--pale);color:var(--teal);border-color:var(--accent)}
+.tabs button.passed{background:var(--nav-bg);color:var(--copy);border-color:var(--outline)}
+.lab .res{background:var(--pale);color:var(--teal)}
+.opt .letter{font-size:15px}
+body.large #app :is(.lead,.hint,.node,.node:last-child,.lab p,.lab .rows b,.lab .rows span,.lab .word,.rows b,.rows span,.res,.opt,.measurement,.list button,.attgrid,.box,.muted,.lab .matrix b),body.large .dbody p,body.large .dbody .list button{font-size:20px;line-height:1.68}
+body.large #app .card h1{font-size:38px;line-height:1.32}
+body.large #app .quiz h1{font-size:29px;line-height:1.44}
+body.large #app :is(.hint strong,.opt small,.lab small,.signal-title,.tabs button,.actions button,.navline>button,.signal .soft,.signal-title small,.verdict,.letter,.steps,.list small){font-size:17px;line-height:1.5}
+body.large #app .tabs{flex-wrap:wrap}
+body.large #app .math{font-size:29px}
+body.large #app .rows>div{grid-template-columns:minmax(180px,26%) minmax(0,1fr)}
+body.large .lead{max-width:80ch}
+body.large #app :is(.node,.box,.word){overflow-wrap:anywhere;min-width:0}
+body.large #app .measurement{flex-wrap:wrap;font-size:17px}
+body.large #app .card{gap:22px}
+body.large #app .plot text{font-size:14px}
+body.large #app :is(.soft,.primary,.outline){font-size:16px}
+body.large #app .signal-title{flex-wrap:wrap}
+@media(max-width:1190px){body.large #app .flowbox{gap:7px;padding:12px}body.large #app .node{font-size:17px;line-height:1.5;padding:13px 8px}body.large #app .plot text{font-size:12px}body.large #app .box{flex-wrap:wrap}body.large #app .signal-title small{display:none}body.large #app .signal-title::after{content:'· Temsili';font-size:14px;color:var(--muted)}body.large #app .lab .rows b{font-size:18px}}
+@media(max-width:1050px){header{gap:2px;padding-inline:10px}.tool{padding-inline:6px}.crumb button{padding:4px}.iconplain{width:33px}}
+.symbols{padding:13px 16px;border-radius:8px;border:1px solid var(--line)}.symbols .math{margin-top:15px;background:var(--surface);padding:14px 4px}.dbody .symbols summary{font-size:16px}.dbody .list button small{font-size:14px;line-height:1.45}body.large .dbody .list button small{font-size:17px}
+</style></head>
+<body>
+<aside id="side"></aside><header id="bar"></header><main><div id="app"></div></main><dialog id="modal" aria-labelledby="dlgTitle"></dialog>
+<script>
+'use strict';
+
+const chapters=[],lessons={},questions={},exam=[];
+let ch;
+function section(title,icon){ch={title,icon,id:chapters.length,slides:[],quiz:[]};chapters.push(ch)}
+function S(id,title,intro,main,...body){
+ let s={id,title,intro,main,body,c:ch.id,i:ch.slides.length};
+ lessons[id]=s;ch.slides.push(s);return s
+}
+function F(id,title,intro,main,math,...body){S(id,title,intro,main,...body).math=math}
+function example(title,question,main,...steps){S('ex'+ch.id,title,question,main,...steps).example=true}
+function Q(ref,prompt,...pairs){
+ let isExam=ref.startsWith('+');if(isExam)ref=ref.slice(1);
+ let list=isExam?exam:ch.quiz, id=(isExam?'d':'b'+ch.id+'-')+list.length;
+ let q={id,ref,prompt,items:pairs.map(x=>x.split('|')),index:list.length,c:isExam?5:ch.id};list.push(q);questions[id]=q
+}
+section("Sıralı veri ve RNN","wave")
+S("sira","Sıralı veri nedir?","Ölçümlerin hangi sırayla geldiği de bilgi taşıyorsa buna <b>sıralı veri</b> (sequential data) denir. Grafikteki değerlerin sırasını değiştirerek eğilimi karşılaştır.","Sırayı ters çevirmek ortalamayı değiştirmez. Aynı ölçümler bir yönde ısınmayı, diğerinde soğumayı gösterir.",
+ "~race")
+S("temel","Bir sinir ağı nasıl karar verir?","Bir model, örneklerdeki ilişkileri sayılarla temsil eder. Bir <b>yapay sinir ağı</b> (artificial neural network, ANN) bu sayıları katman katman işler.","Ağırlık, bir bilginin hesapta ne kadar etkili olduğunu belirleyen öğrenilmiş sayıdır.",
+ ["Girdi","Üretim hattındaki parçanın fotoğrafı"],
+ ["Gizli katmanlar","Sayıları ağırlıklarla birleştirir, örüntüler bulur"],
+ ["Çıktı","Kusurlu ve sağlam sınıfları için ayrı skorlar"])
+S("rnn","Geçmişi bir sonraki adıma taşı","“Kar yağdı, yollar …” derken önceki kelimeleri hatırlarsın. <b>Tekrarlayan sinir ağı</b> (Recurrent Neural Network, RNN) bunu her adımda güncellediği kısa bir özetle yapar.","Birçok klasik ağ sabit boyutlu girdileri ayrı ayrı işler. RNN ise önceki özeti de alır ve farklı uzunlukta dizileri okuyabilir.",
+ "Şimdiki girdi|O anda okunan parçadır. Örneğin “yollar” kelimesi.",
+ "Önceki gizli durum|Bundan önce okunanların kısa özetidir (hidden state). “Kar yağdı” bilgisi buradan gelir.",
+ "Yeni gizli durum|Önceki özetle “yollar” birleşir. Ortaya çıkan özet hem tahminde kullanılır hem bir sonraki adıma aktarılır.")
+S("zaman","Üç çizim, tek hücre","Bir döngüyü yan yana adımlar şeklinde çizmeye <b>zamanda açma</b> (unrolling in time) denir. Aynı işlem, dizi bitene kadar tekrarlanabilir.","Her adımda girdi ve gizli durum değişebilir. Hücrenin öğrendiği ağırlıklar ortaktır.",
+ ["İlk harf · m","Hücre ilk harfi okur ve bir özet oluşturur."],
+ ["İkinci harf · e","Aynı hücre, önceki özete “e” bilgisini ekler."],
+ ["Üçüncü harf · r","Özet artık “mer” dizisi hakkında bilgi taşır."])
+F("rnnf","Özet nasıl tahmine dönüşür?","Telefonuna “mer” yazdığını düşün. Model önce okuduklarını özetler, ardından sıradaki harf için olasılıklar üretir.","“Geçmişi ne taşır?” sorusunun cevabı gizli durumdur. “Skorları olasılığa ne çevirir?” sorusunun cevabı softmax’tır.","hₜ = tanh(Wₕₕ hₜ₋₁ + Wₓₕ xₜ + b)",
+ "Gizli durum|Eski özetle yeni harf birleşir. Tanh adlı işlev bu bilgiyi sınırlı bir değer aralığında tutar.",
+ "Çıktı skorları|Model güncel özete bakarak her olası harfe bir skor verir. “h” harfi “z”den daha yüksek bir skor alabilir.",
+ "Softmax|Skorları olasılıklara dönüştürür. Böylece “mer”den sonra hangi harfin daha olası olduğunu görürüz.")
+S("bptt","Hata geçmişe nasıl ulaşır?","Tahminin ne kadar yanıldığını ölçen sayıya <b>kayıp</b> (loss) denir. Bir ağırlığın değişimi kaybı nasıl etkiler? Bu değişim bilgisini <b>gradyan</b> taşır.","Zamanda geri yayılım (Backpropagation Through Time, BPTT) hata bilgisini son adımdan önceki adımlara taşır.",
+ ["Önce tahmin","“m → e → r” okunur"],
+ ["Sonra hata","Hedef “h” iken model “t”ye yüksek olasılık verdi"],
+ ["Geriye izle","r → e → m boyunca ortak ağırlıkların etkisi hesaplanır"])
+S("kayip","Uzak geçmiş neden zor öğrenilir?","Sondaki hatanın etkisi geriye doğru taşınırken her adımda biraz daha zayıflayabilir. İlk adımlara neredeyse hiç sinyal ulaşmamasına <b>kaybolan gradyan</b> (vanishing gradient) denir.","İpucu, birbirinden uzak iki bilgi arasındaki bağı öğrenmekte zorlanmaktır. LSTM ve GRU kapılarıyla bu sorunu hafifletebilir.",
+ ["İlk ipucu","Uzun bir metnin başında toplantının iptal edildiği yazıyor."],
+ ["Sonraki hata","Model metnin sonunda toplantının yapılacağını tahmin ediyor."],
+ ["Geriye doğru","Sinyal çok zayıflarsa model baştaki “iptal” ipucuna önem vermeyi zor öğrenir."])
+S("lstm","Uzun süreli bir not defteri","Önemli bilgiyi uzun süre saklamak için ayrı bir hat düşün. 1997’de Hochreiter ve Schmidhuber’in geliştirdiği uzun kısa süreli bellek modeli <b>LSTM</b> (Long Short-Term Memory) bu hatta ne kalacağını kapılarla seçer.","Hücre durumu (cell state, C) bilgiyi uzun süre taşır. Gizli durum (hidden state, h) o adımda kullanılan özettir.",
+ "Giren bilgi|Yeni kelime, önceki gizli durum ve önceki hücre durumu birlikte kullanılır.",
+ "İçeride|Kapılar hangi bilginin tutulacağını, yazılacağını ve gösterileceğini seçer. Sigmoid işlevi her kapının ne kadar açık olacağını ayarlar.",
+ "Çıkan bilgi|Güncellenmiş hücre durumu ve gizli durum bir sonraki adıma geçer. Tahmin için gizli durum kullanılabilir.")
+F("kapi","LSTM’de hangi kapı ne yapar?","Bir kayıtta müşterinin eski adresi yerine yeni adresi yazılıyor. Bir sonraki işlemde adres gerekmiyor. LSTM bu üç kararı farklı kapılarla verir.","Eski bilgiyi koruma veya silme unutma kapısına, yeni bilgi yazma giriş kapısına, bellektekini dışarı aktarma çıkış kapısına aittir.","Cₜ = fₜ · Cₜ₋₁ + iₜ · C̃ₜ",
+ "Unutma kapısı|Forget gate • Eski bilgiden ne kadarı kalsın? Artık geçerli olmayan adresin etkisini azaltır.",
+ "Giriş kapısı|Input gate • Yeni bilginin hangi kısmı saklansın? Yeni adresin belleğe yazılmasını sağlar.",
+ "Çıkış kapısı|Output gate • Şimdi ne gösterilsin? Adres hafızada kalabilir ama o anki çıktıda yer almayabilir.")
+S("gru","İki kapıyla daha sade bellek","<b>Kapılı tekrarlayan birim</b> (Gated Recurrent Unit, GRU), geçmişle yeni bilgiyi tek bir gizli durumda birleştirir. LSTM’deki ayrı hücre durumunu kullanmaz.","Sıfırlama yeni aday hazırlanırken devrededir. Güncelleme, eski özetle aday arasındaki son dengeyi kurar.",
+ "Sıfırlama|Reset gate • Yeni bir özet adayı hazırlanırken geçmişin ne kadarının kullanılacağını seçer.",
+ "Güncelleme|Update gate • Eski özetin ne kadar korunacağını ve yeni adayın ne kadar alınacağını ayarlar.",
+ "Sonuç|Yeni gizli durum hem belleği hem çıktıyı temsil eder. Aynı boyutta bir LSTM’e göre genellikle daha az parametre içerir.")
+S("lab1","Üç bellek aynı cümleyi okuyor","Sözcükleri sırayla aç. “Fransa” bilgisinin son kelimeyi tahmin ederken işe nasıl yarayabileceğini üç farklı bellekte izle.","Bu temsili bir senaryo. Kapılar önemli bilgiyi korumayı kolaylaştırır, her durumda başarıyı garanti etmez.",
+ "~memory")
+S("tur","Kaç girdi, kaç çıktı?","Önce kaç parçanın okunduğunu, sonra kaç sonuç istendiğini say. <b>Bir</b> (one) tek öğeyi, <b>çok</b> (many) bir diziyi gösterir.","Her kareye etiket eşzamanlıdır. Çeviride iki dizinin uzunluğu farklı olabilir.",
+ "Birden bire|One-to-one • Tek fotoğraf → tek sınıf. Klasik sınıflandırma örneği.",
+ "Birden çoğa|One-to-many • Tek fotoğraf → bir dizi kelimeyle altyazı (image captioning).",
+ "Çoktan bire|Many-to-one • Yorum → tek duygu. Son 30 fiyat → yarın için tek sayısal tahmin (regresyon).",
+ "Çoktan çoğa|Many-to-many • Video → her kareye etiket veya kaynak cümle → başka dilde cümle.")
+S("cnn","Karede ne var, zamanla ne oluyor?","Bir görüntüdeki kenar ve şekilleri yakalayan <b>evrişimli sinir ağı</b> (Convolutional Neural Network, CNN), videoda bir bellek modeliyle birlikte kullanılabilir.","Otonom araç örneğinde CNN konumla ilgili görsel ipuçlarını, LSTM hareket yönünü ve değişimi yakalar.",
+ ["Video","Yayanın art arda üç karesi"],
+ ["CNN","Her karenin görsel özelliklerini çıkarır"],
+ ["LSTM","Özelliklerin sırasından hareketi izler"],
+ ["Karar","Yaya yola yaklaşıyor"])
+example("Bilgiyi saklamakla göstermek aynı mı?","Bir LSTM müşteri adını belleğinde tutuyor. O adımda yalnızca sipariş tarihi gerektiği için adı dışarıya aktarmıyor. Hangi kapı bunu sağlar?","Çıkış kapısı. Bellekte duran bir bilginin o anda kullanılıp kullanılmayacağını belirler.",
+ "İpucu|Müşterinin adı hâlâ bellekte. Bilginin silinmesi istenmiyor.",
+ "Eleme|Unutma eski bilginin korunmasını, giriş ise yeni bilginin yazılmasını ayarlar.",
+ "Karar|Soruda dışarıya hangi bilginin aktarılacağı soruluyor. Bu, çıkış kapısının görevidir.")
+section("Doğal dil işleme","message")
+S("nlp","“Fena değildi” olumlu mu?","Bilgisayarın insan dilini yorumlayıp üretmesiyle ilgilenen alana <b>doğal dil işleme</b> (Natural Language Processing, NLP) denir. Bir kelimenin çevresi, yani bağlamı, yorumu değiştirebilir.","Tek tek kelimeleri saymak bazen yanıltır. Birlikte nasıl kullanıldıklarına bak.",
+ "Girdi|“Bu film fena değildi.”",
+ "Basit kural|“Fena” kelimesini bul, puandan 1 çıkar. Sonuç olumsuz görünebilir.",
+ "Bağlamı kullanan model|“Değildi” önceki ifadeyi tersine çeviriyor. Yorum hafif olumlu olabilir.")
+S("hot","Bir kelimeyi sayılarla yazmak","Sıralı bir sayı listesine <b>vektör</b> denir. Sözlükteki her sözcüğe bir yer ayırıp yalnızca o yeri 1 yapmaya <b>tek etkin kodlama</b> (one-hot encoding) denir.","100.000 kelime için 100.000 boyut gerekir. Çoğu hücre sıfırdır ve farklı sözcük çiftleri eşit uzaklıktadır.",
+ "1 · Kedi|[ 1, 0, 0, 0 ]     Sözlük sırası kedi, köpek, masa, çay olsun.",
+ "2 · Köpek|[ 0, 1, 0, 0 ]     “Kedi”ye anlamsal yakınlığını bu koddan okuyamazsın.",
+ "3 · Masa|[ 0, 0, 1, 0 ]     “Kedi”ye uzaklığı “köpek” ile aynıdır. Bu seyrek (sparse) bir temsildir.")
+S("emb","Anlamı komşulardan öğren","“Kedi süt içti” ve “Köpek süt içti” gibi benzer çevreler anlam hakkında ipucu verir. Buna <b>dağılımsal hipotez</b> (distributional hypothesis) denir.","Öğrenilmiş yoğun vektör (embedding) sayısal bir temsildir. Benzer bağlamlar benzer yönlere işaret edebilir.",
+ "Yoğun temsil|Dense vector • Anlam çok sayıda öğrenilmiş değere dağılır. Birbirine yakın bağlamlarda kullanılan sözcükler benzer temsiller edinebilir.",
+ "Yakınlık|Kosinüs benzerliği (cosine similarity) vektörlerin yönlerini karşılaştırır. Yönleri benzedikçe benzerlik puanı yükselir.",
+ "Vektör ilişkisi|“Kral → kraliçe” gibi anlam ilişkileri ve “yürümek → yürüdü” ile “koşmak → koştu” gibi dilbilgisi ilişkileri benzer yönler olarak öğrenilebilir.")
+S("word","Eksik olan merkez mi, çevre mi?","Bir kelimenin komşularını tahmin etmeyi öğrenen model, aynı zamanda kelime vektörleri oluşturur. Mikolov ve ekibinin 2013’te tanıttığı <b>Word2Vec</b> bu amaçla iki farklı yön kullanır.","CBOW çevreden merkeze gider. Skip-Gram merkezden çevreye gider.",
+ "~word")
+S("glove","Tek pencere mi, tüm metinler mi?","Birçok metinden oluşan koleksiyona <b>derlem</b> (corpus) denir. İki kelimenin derlem boyunca ne sıklıkta yan yana geldiğini sayabilirsin.","Word2Vec bir tahmin görevi kullanır. GloVe tüm derlemden toplanan birlikte görülme sayılarına dayanır.",
+ ["Girdi","Tüm metinlerdeki komşuluklar"],
+ ["Birlikte görülme","Buz ve soğuk 80, buz ve sıcak 5 kez (temsili)"],
+ ["GloVe","Stanford’un Global Vectors yöntemi bu sayılardan yoğun vektörler öğrenir"])
+S("oov","Hiç görmediği kelimeyi okuyabilir mi?","Sözlükte kaydı bulunmayan kelimeye <b>sözlük dışı</b> (out-of-vocabulary, OOV) denir. Klasik Word2Vec ve GloVe tablolarında bu kelime için hazır bir satır yoktur.","FastText, kelimeyi karakter parçalarından kurar. Yazım hataları ve ekli sözcüklerde işe yarayabilir.",
+ ["Yeni kelime","kitaplık"],
+ ["Karakter dizileri","Üçlü parçalar (n-gram) → kit, ita, tap, apl, plı, lık"],
+ ["FastText","Bilinen parçaların vektörlerini birleştirip kelimeye bir temsil verir"])
+S("lm","Sırada hangi kelime var?","Geçmiş parçaları kullanarak sıradaki parçanın olasılıklarını hesaplamaya <b>dil modelleme</b> (language modeling) denir. Her işlenen birime <b>token</b> denir.","Üretimde bir parça seçilir, diziye eklenir ve tahmin tekrarlanır. En yüksek olasılık seçilebilir veya dağılımdan örnek çekilebilir.",
+ ["“Sabah çay”","Karakter, kelime ya da kelime parçası dizisi"],
+ ["Embedding + LSTM","Önce vektörlere çevirir, sonra sırayı işler"],
+ ["Sonraki kelime","“içtim” %65, “demledim” %25, diğer %10 (temsili)"])
+S("token","Bir harf mi, bir kelime mi?","Aynı mesajı küçük ya da büyük birimlerle okuyabilirsin. Seçim, sözlüğün büyüklüğünü ve işlenecek dizinin uzunluğunu değiştirir.","Karakterler tanıdıksa yeni kelime yazılabilir. Kelime düzeyinde ise her yeni sözcük ayrı bir kayıt isteyebilir.",
+ "Karakter düzeyi|“okul yolu” → o · k · u · l · boşluk · y · o · l · u. Küçük sözlük, daha uzun dizi ve anlamı birleştirmek için daha çok adım.",
+ "Kelime düzeyi|“okul yolu” → okul · yolu. Daha kısa dizi, daha büyük sözlük ve OOV riski.",
+ "Kelime parçaları|“okullar” → okul · lar gibi bir ayrım, iki yaklaşım arasında denge sağlayabilir.")
+S("bias","Akıcı bir cevap doğru mudur?","Bir dil modeli, eğitim metinlerinde sık gördüğü örüntüleri sürdürebilir. Akıcılık tek başına doğruluğu ya da tarafsızlığı göstermez.","Uydurulan bilgi halüsinasyona, gruplarla ilgili sistematik kalıp yargı önyargıya işaret eder.",
+ "Halüsinasyon|Hallucination • Model hiç yayımlanmamış bir kitabın adını ve yılını inandırıcı biçimde verebilir.",
+ "Önyargı|Bias • Eğitim metinlerinde bir meslek çoğunlukla tek cinsiyetle anılırsa kelime vektörleri bu ilişkiyi taşıyabilir.",
+ "Nasıl ayırırım?|“Kaynak gerçekten var mı?” ve “Bir gruba sürekli aynı rol mü veriliyor?” farklı sorulardır.")
+example("Tahminin yönünü çöz","“Çocuk sıcak çorba içti” cümlesinde yalnızca “çorba” veriliyor. Modelin “sıcak” ve “içti” sözcüklerini tahmin etmesi isteniyor. Hangi yöntem kullanılır?","Doğru cevap Skip-Gram. Verilen merkez, aranan komşulardır.",
+ "1 · Verileni bul|Tek girdi, ortadaki “çorba” kelimesidir.",
+ "2 · Hedefi bul|İki komşu isteniyor. Oklar merkezden dışarı gider.",
+ "3 · Tersini dene|“Sıcak” ve “içti” verilse, “çorba” aransaydı yön CBOW olurdu.")
+section("Attention ve Transformer","network")
+S("seq","Bir cümleden başka bir cümleye","Uzunluğu değişebilen bir diziyi başka bir diziye dönüştürmeye <b>diziden diziye</b> (sequence-to-sequence, Seq2Seq) denir. Klasik Seq2Seq çevirisinde iki tekrarlayan ağ birlikte çalışır.","Tek bir sabit boyutlu özete çok bilgi sığdırmak zorlaşır. Bu sıkışmaya darboğaz (bottleneck) denir.",
+ ["Kodlayıcı","Encoder • “We analyze data” dizisini sırayla okur"],
+ ["Bağlam vektörü","Context vector • Cümlenin tamamını tek özette toplar"],
+ ["Çözücü","Decoder • Özete dayanarak “Veriyi inceliyoruz” üretir"])
+S("att","Her adımda farklı yere bak","Çevirmen her kelimede kaynak cümleye geri bakabilir. <b>Dikkat mekanizması</b> (attention) da her çıktı adımında kaynak özetlerine farklı ağırlık verir.","Hangi çıktı parçasının hangi kaynak parçalarıyla ilişkili olduğunu öğrenmeye hizalama (alignment) denir.",
+ "Önce|Kodlayıcı her kelime için bir durum bırakır. Bahdanau ve arkadaşlarının 2014 yaklaşımı bunların tümünü erişilebilir kılar.",
+ "“Veriyi” üretirken|“We analyze data” içinde en çok “data” durumuna ağırlık verilebilir.",
+ "“İnceliyoruz” üretirken|Ağırlık “analyze” ve “We” üzerine kayabilir. Böylece her adım kendi bağlam özetini alır.")
+S("qkv","Sorgu, anahtar ve değer","Bir kitaplıkta aradığın konuyu kitapların sırtındaki etiketlerle karşılaştırırsın. Sonra eşleşen kitapların içeriğini okursun. Dikkatte de üç farklı görev var.","Q sorar, K eşleşir, V bilgi taşır. Ağırlık Q ile K’den hesaplanır ve V’ye uygulanır.",
+ "Q · Sorgu|Query • “Ne arıyorum?” Çıktısı hesaplanan konumun aradığı bilgiyi temsil eder.",
+ "K · Anahtar|Key • “Bende ne var?” Her aday, sorguyla karşılaştırılacak bir etiket sunar.",
+ "V · Değer|Value • “Ne aktarırım?” Her adayın sonuca katacağı içeriktir. Hepsi sayısal vektörlerdir.")
+S("lab3","Sorgu değişince dikkat nereye kayar?","“Deniz raporu sundu.” cümlesine farklı sorular sor. Uzayan çubuk, o kelimenin taşıdığı bilginin yanıtta daha çok pay aldığını gösterir.","Sorgu (Q) değiştiğinde anahtarlarla (K) olan uyum değişir. Aynı değerler (V) bu kez farklı ağırlıklarla bilgi aktarır.",
+ "~attention")
+F("attf","Dikkat ağırlıkları nasıl oluşur?","Bir kelimenin diğerleriyle ne kadar ilgili olduğunu ölçüp her birine bir pay veririz. Transformer’daki bu yönteme <b>ölçekli nokta çarpımıyla dikkat</b> (scaled dot-product attention) denir.","“Hangileri karşılaştırılır?” sorusunda Q ve K’yi, “Hangi bilgi aktarılır?” sorusunda V’yi düşün.","Attention(Q, K, V) = softmax(QKᵀ / √dₖ) · V",
+ "Karşılaştır|Sorgu her anahtarla karşılaştırılır. Nokta çarpımı, aralarındaki uyumu gösteren bir skor verir.",
+ "Ölçekle|Çok büyük skorlar tek bir adaya aşırı ağırlık verilmesine yol açabilir. Ölçekleme bu etkiyi sınırlar.",
+ "Paylaştır|Softmax skorları toplamı bir olan ağırlıklara dönüştürür. Her değer, ağırlığı oranında sonuca katılır.")
+S("self","Bir kelime çevresinden ne öğrenir?","“Yüz” sözcüğünün anlamı “yüz lira” ve “gülen yüz” içinde değişir. <b>Öz dikkat</b> (self-attention), aynı dizideki konumların birbiriyle bilgi alışverişi yapmasını sağlar.","Öz dikkatte Q, K ve V aynı diziden gelir. Farklı dönüşümlerden geçtikleri için birbirine eşit olmaları gerekmez.",
+ "Aynı dizi|Kodlayıcıda “yüz”, kendisi dâhil tüm kelimelere bakabilir. “Lira” sayısal anlamı güçlendirir.",
+ "İki farklı dizi|Çapraz dikkat (cross-attention) sırasında Q çözücüden, K ve V kaynak kodlayıcıdan gelir.",
+ "Gelecek kapalı|Maskeli öz dikkatte sonraki konumlar kapatılabilir. Bu sayede üretici henüz yazmadığı parçaları göremez.")
+S("head","Neden birden fazla dikkat başlığı var?","“Ece kitabı aldı ve onu okudu.” cümlesinde birden çok ilişki var. <b>Çok başlı dikkat</b> (multi-head attention) aynı girdiye paralel olarak farklı açılardan bakar.","Her başlık ayrı Q, K ve V dönüşümleri öğrenir. Başlıklara önceden belirli dil görevleri atanmaz.",
+ ["Aynı cümle","Kelimelerin sayısal temsilleri"],
+ ["Paralel başlıklar","Biri “onu ↔ kitabı”, diğeri “Ece ↔ okudu” ilişkisini vurgulayabilir"],
+ ["Birleştirme","Başlık çıktıları yan yana eklenip dönüştürülür"])
+S("pos","Paralel okurken sırayı korumak","RNN bir önceki özet için bekler. Dikkat, birçok konumu birlikte işleyebilir. Konum bilgisi eklemezsek yalın öz dikkat sırayı kendiliğinden ayırt edemez.","Konum kodlama (positional encoding) sözcüğün nerede durduğunu bildirir. Özgün Transformer sinüs ve kosinüs kullanır.",
+ ["Kelime","“Kedi” için anlam vektörü"],
+ ["Konum","İlk sıranın konum vektörünü ekle"],
+ ["Birlikte","“Kedi” ilk sırada ve üçüncü sırada farklı giriş temsilleri alır"])
+S("tr","Transformer nasıl çeviri yapar?","Önce cümledeki ilişkileri çıkar, sonra hedef metni adım adım kur. 2017’de <i>Attention Is All You Need</i> makalesiyle tanıtılan <b>Transformer</b> bu işlemde tekrarlayan hücreye ihtiyaç duymaz.","Eğitimde bilinen konumlar paralel işlenebilir. Yeni metin üretirken her yeni parça sırayla eklenir.",
+ "~transformer")
+S("blok","Bir Transformer bloğunun içi","Dikkat, konumlar arasında bilgi taşır. Sonra küçük bir <b>ileri beslemeli ağ</b> (feed-forward network) her konumdaki bilgiyi ayrı ayrı işler. Bu bloklar üst üste kullanılabilir.","Özgün çözücüdeki ek çapraz dikkat katmanı, kaynak cümle ile üretilen hedef diziyi buluşturur.",
+ "Kodlayıcı|Çok başlı öz dikkat → ileri beslemeli ağ. Sonuç, her kaynak parçası için bağlama duyarlı bir temsildir.",
+ "Çözücü|Maskeli öz dikkat → kodlayıcıya çapraz dikkat → ileri beslemeli ağ. Son katmandan çıkan skorlar softmax’a gider.",
+ "Ekle ve düzenle|Alt katmanın girdisi çıktısına eklenir (residual connection). Katman normalizasyonu (layer normalization) değerlerin ölçeğini düzenler.")
+S("bert","İki yönü birden okuyan model","Boşluğun hem solunu hem sağını görebilen bir okuyucu düşün. Google’ın 2018’de tanıttığı <b>BERT</b>, Transformer’ın kodlayıcı bloklarıyla kelimelere bağlama göre anlam verir.","BERT = Bidirectional Encoder Representations from Transformers. B iki yönü, E kodlayıcıyı hatırlatır.",
+ "B · Bidirectional|İki yönlü. “Çayı [MASK] demledim” örneğinde iki yandaki sözcükler de ipucu sağlar.",
+ "E · Encoder|Kodlayıcı. Girdi metnini öz dikkat katmanlarında işler.",
+ "R · Representations|Temsiller. Her konum için çevresine göre değişen bir vektör üretir.",
+ "T · Transformers|“from Transformers” kullanılan mimariyi belirtir. “from” için ayrı harf yoktur.")
+S("mask","Boşluğu iki taraftan doldur","Metnin bir parçasını saklayıp modelden aslını bulmasını istemeye <b>maskeli dil modelleme</b> (Masked Language Modeling, MLM) denir. Cevap zaten metinde vardır.","Özgün BERT’te konumların yaklaşık %15’i tahmin hedefidir. Seçilenlerin %80’i [MASK] olur, %10’u rastgele değiştirilir, %10’u aynı kalır.",
+ "~mask")
+S("gpt","Okumak mı, devamını yazmak mı?","Aynı mimarinin iki kolu farklı amaçlara uyarlanabilir. Metne bir parça daha eklemek için <b>üretken ön eğitimli dönüştürücü</b> (Generative Pre-trained Transformer, GPT) önceki parçaları kullanır.","BERT kodlayıcıyla iki yönden bağlam toplar. GPT, çözücü tipi nedensel öz dikkatle sıradaki parçayı tahmin eder.",
+ "BERT · Google|Metin → çift yönlü temsil → göreve özel yanıt. Arama, duygu, sınıflandırma, soru yanıtlama ve isim ya da yer bulma için kullanılabilir.",
+ "GPT · OpenAI|Başlangıç metni → geçmişe bakan bloklar → sonraki token olasılıkları. Tekrarlandığında metin üretir. Ayrı kaynak kodlayıcısı gerekmez.",
+ "Büyük dil modeli|Large language model (LLM) • Büyük veriyle öğrenilmiş, milyarlarca ayarlanabilir sayıya ulaşabilen modellerdir. GPT-3 bir örnektir. Akıcı yanıt yine de halüsinasyon içerebilir.")
+example("Anahtar mı, değer mi?","Bir çeviri modeli bir sonraki kelime için en çok “report” sözcüğüne odaklanıyor. Bu sözcüğün taşıdığı içeriği çıktıya aktaran parça hangisidir?","Doğru cevap V (Value). K, eşleşmeyi bulmaya yarar. V, o eşleşmenin getirdiği bilgidir.",
+ "İpucu|Soruda hangi sözcüğe bakılacağı zaten belli. Aradığımız şey aktarılan içerik.",
+ "Eleme|Q ne arandığını temsil eder. K, sorguyla eşleşmek için kullanılır.",
+ "Karar|“Report” sözcüğünün V’si yüksek ağırlıkla sonuca katılır. Diğer sözcükler de daha az katkı yapabilir.")
+section("Autoencoder","layers")
+S("ssl","Etiketi verinin içinden çıkar","Her fotoğrafa tek tek isim vermek pahalıdır. Hedefi ham verinin kendisinden türetmeye <b>öz gözetimli öğrenme</b> (self-supervised learning) denir.","Öz gözetimde de bir hedef vardır. Hedefi üretmek için her örneğe insan etiketi gerekmez.",
+ "Gözetimli öğrenme|Bir görüntü girer. Tahmin ile insanın verdiği “bisiklet” etiketi y karşılaştırılır.",
+ "Öz gözetimli dil|Bir kelimeyi kapat. Doğru cevap orijinal metindeki kelimedir. BERT’in MLM görevi buna örnektir.",
+ "Öz gözetimli görüntü|Fotoğrafı sıkıştırıp yeniden çiz. Hedef olarak ilk fotoğrafı kullan.")
+S("rep","Milyonlarca pikselden kısa bir özete","Ham veriden işimize yarayan özellikleri otomatik çıkarmaya <b>temsil öğrenimi</b> (representation learning) denir. Bilgiyi daha az sayıyla anlatmak bunun bir yoludur.","Word2Vec sözcükler için, görüntü kodlayıcıları pikseller için yararlı temsiller öğrenebilir.",
+ ["Ham görüntü","İki milyon piksel içeren bir bisiklet fotoğrafı"],
+ ["Öğrenilen ipuçları","Tekerlek şekli, renk ve gövde gibi özellikler"],
+ ["Temsil","Özellikleri birlikte taşıyan kısa bir sayı listesi"])
+S("ae","Sıkıştır, sakla, yeniden kur","Bir resmi az sayıda ipucuyla yeniden çizmeyi deneyen ağa <b>otokodlayıcı</b> (autoencoder, AE) denir. Klasik dar model kum saati gibi önce küçülür, sonra genişler.","Encoder X’i kodlar, darboğaz z’yi taşır, decoder X′ üretir. Girdinin biçimine dönmek içeriğin kusursuz döndüğü anlamına gelmez.",
+ "~hourglass")
+S("identity","Kopyalamak neden sorun olabilir?","Bir girdiyi hiç değiştirmeden geri veren işleme <b>özdeşlik fonksiyonu</b> (identity function) denir. Çok geniş ve kısıtsız bir ağ bu kolay yolu öğrenebilir.","Darboğaz kısa bir kod kullanmaya zorlar. Gürültü ekleme gibi başka kısıtlar da doğrudan kopyalamayı zorlaştırabilir.",
+ "Geniş yol|100 → 100 → 100. Her sayı kendine yer bulur. Düşük hata tek başına yararlı bir temsil öğrenildiğini göstermez.",
+ "Dar yol|100 → 10 → 100. Küçük orta katman, ortak yapıları yakalamayı teşvik eder.",
+ "Gizli uzay|Latent space, olası kodların bulunduğu uzaydır. Her girdinin z kodu bu uzayda bir noktadır.")
+S("pca","Düz bir eksen mi, kıvrılan bir yol mu?","Veriyi daha az boyuta indirmek için değişimin en büyük olduğu dik doğrultuları bulabilirsin. Buna <b>temel bileşen analizi</b> (Principal Component Analysis, PCA) denir.","PCA doğrusaldır. Autoencoder, ReLU veya sigmoid gibi doğrusal olmayan işlevlerle daha karmaşık ilişkileri modelleyebilir.",
+ "PCA|Sayı tablosu → ana eksenlere izdüşüm → daha az sayıda koordinat. Noktalar bir doğru çevresinde toplanmışsa iyi çalışabilir.",
+ "Autoencoder|Veri → öğrenilen kodlayıcı → z → çözücü. Kıvrılan bir veri yapısına uyum sağlayabilir.",
+ "İnce ayrım|Doğrusal bir AE, uygun karesel hata koşullarında PCA ile aynı alt uzayı öğrenebilir. Her veri için tek bir üstün yöntem yoktur.")
+S("noise","Bozuk girdiden temiz hedefe","Fotoğrafa gürültü ekleyip orijinalini hedeflersen ağ bozulmayı ayıklamayı öğrenebilir. Buna <b>gürültü gideren otokodlayıcı</b> (denoising autoencoder) denir.","Gürültülü görüntü giriş, temiz görüntü hedeftir. Hata küçüldükçe çıktı hedefe yaklaşır.",
+ "~noise")
+S("rest","Hangi görüntü hedefleniyor?","Görüntüden görüntüye dönüşümde girdi ve hedefi yan yana düşün. Benzer kodlayıcı ve çözücü yapıları farklı eksikleri tamamlayabilir.","Çıktının neye benzemesi gerektiğini hedef belirler. Üretilen ayrıntılar gerçekte var olanlarla birebir örtüşmeyebilir.",
+ "Gürültü giderme|Parazitli fotoğraf → temiz fotoğraf. İstenmeyen değişimler azaltılır.",
+ "Renklendirme|Gri tonlu fotoğraf → renkli fotoğraf. Model nesnelerden olası renkleri tahmin eder.",
+ "Çözünürlük artırma|Super-resolution • Örneğin 64 × 64 piksellik yüz → 512 × 512 piksellik yüz. Öğrenilen ayrıntılarla büyütülür.")
+F("loss","Yeniden oluşturma kaybı neyi ölçer?","Bir fotoğrafı geri çizen modelin çıktısını hedef fotoğrafla karşılaştırırız. Aralarındaki farkı özetleyen ölçüye <b>yeniden oluşturma kaybı</b> (reconstruction loss) denir.","Düşük kayıp, çıktının hedefe benzediğini gösterir. Yararlı özelliklerin öğrenildiğini tek başına kanıtlamaz.","Loss = Criterion(X′, X)",
+ "Klasik Autoencoder|Yeniden oluşturulan görüntü, modelin aldığı orijinal görüntüyle karşılaştırılır.",
+ "Gürültü giderme|Model bozuk görüntüyü alır. Çıktısı, görüntünün temiz hâliyle karşılaştırılır.",
+ "Hata ölçütü|Ortalama kare hata (mean squared error, MSE) bunun için kullanılan bir ölçüttür. Büyük farklara daha fazla ağırlık verir.")
+S("anomaly","Kusuru hiç görmeden yakalamak","Yalnızca sağlam ürünlerle çalışan ağ, normal örüntüleri iyi kurabilir. Alışılmadık bir örnek için yüksek hata oluşmasını <b>anomali tespitinde</b> (anomaly detection) kullanabiliriz.","Eşiğin üstündeki hata bir inceleme sinyalidir. Her kusur yüksek hata vermez, her yüksek hata da kusur anlamına gelmez.",
+ ["Normal örnekler","Düzgün kumaşlar modele normal dokuyu öğretir"],
+ ["Yeni örnek","Yırtık kumaş girer. Model yırtığı geri çizemeyebilir"],
+ ["Karar","Kayıp olağan düzeyin üstündeyse kumaş incelemeye ayrılır."])
+F("map","Kusur tam olarak nerede?","Modelin geri çizdiği görüntüyle gözlenen görüntüyü bölge bölge karşılaştır. Farkların yerini gösteren görsele <b>hata haritası</b> (error heatmap) denir.","Kayıp “Ne kadar farklı?” sorusuna, hata haritası “Neresi farklı?” sorusuna yanıt verir.","Y = X − X′",
+ "Gözlem|Kumaşın sağ üst köşesinde bir yırtık var. Model aynı bölgeyi sağlam kumaş gibi yeniden çiziyor.",
+ "Harita|Yırtığın olduğu yerde iki görüntü belirgin biçimde farklı. Harita bu bölgeyi vurgular.",
+ "Başka bir örnek|Kart işlemlerinde beklenmedik saat, yer ve tutar birlikte yüksek kayba yol açabilir. Bu bir inceleme gerekçesidir.")
+S("pre","Katmanları sırayla hazırlamak","Derin ağlarda öğrenme sinyali ilk katmanlara zor ulaşırken kullanılan tarihsel bir yöntem, her katmanı önce kendi başına hazırlamaktı. Buna <b>katman katman ön eğitim</b> (greedy layer-wise pre-training) denir.","Önce her seferinde bir katman yerel hedefine göre hazırlanır. Sonra tüm model birlikte ince ayardan geçer.",
+ ["1 · İlk katman","İlk AE ham veriyi yeniden kurar. Kodlayıcı saklanır"],
+ ["2 · Yeni katman","İlk kodlar yeni AE’ye girdi olur. Sırayla ilerlenir"],
+ ["3 · İnce ayar","Softmax sınıflandırıcı eklenir. Etiketlerle tüm ağ ayarlanır (fine-tuning)"])
+S("limit","Klasik otokodlayıcının iki sınırı","Bir resmi geri çizebilmek, rastgele bir noktadan tutarlı bir resim üretebilmeyi garanti etmez. İki ayrı sorunu ayıralım.","Bulanıklık piksel kaybıyla, yeni örnek üretme sorunu gizli uzayın düzeniyle ilişkilidir.",
+ "1 · Bulanıklık|Bir piksel için siyah ve beyaz eşit olasıysa ortalama kare hatayı azaltan tahmin gri olabilir. Böyle ortalamalar ayrıntıları yumuşatır.",
+ "2 · Boşluklu uzay|Eğitim kodları ayrı kümelerde kalabilir. Aradan seçilen rastgele bir z için çözücünün tanıdığı bir örüntü olmayabilir.",
+ "Sonuç|Yeniden oluşturma hedefinin yanına, gizli kodların nasıl dağılacağına ilişkin bir hedef eklenebilir.")
+F("vae","Tek bir kod mu, olası kodlar mı?","Klasik otokodlayıcı bir görüntüyü tek bir kodla özetler. <b>Varyasyonel otokodlayıcı</b> (Variational Autoencoder, VAE) ise o görüntü için hangi kodların olası olduğunu öğrenir.","VAE kodlayıcısı bir dağılımın özelliklerini üretir. Bu dağılımdan seçilen kodu görüntüye dönüştüren parça çözücüdür.","Encoder(X) → (μ, σ)     •     z = μ + σ · ε",
+ ["Kodlayıcı","Olası kodların hangi merkez çevresinde ne kadar yayıldığını belirtir."],
+ ["Örnekleme","Bu dağılımdan bir kod seçilir. Aynı girdiden farklı kodlar seçilebilir."],
+ ["Çözücü","Seçilen kodu görüntüye dönüştürür. Düzenli bir gizli uzay, yeni örnekler üretmeyi kolaylaştırır."])
+S("disc","Sınıf mı, yeni örnek mi?","Bir binanın mimari tarzını belirlemek ve aynı tarzda yeni bir bina görseli oluşturmak iki farklı hedeftir. Ayrım için modelden hangi çıktının istendiğine bak.","Bir ağın adı tek başına görevini söylemez. RNN sınıflandırmada da metin üretiminde de kullanılabilir.",
+ "Ayrımcı model|Discriminative • Girdinin hangi sınıfa ait olduğunu tahmin eder. Örneğin bir bina fotoğrafından barok tarzda olma olasılığına ulaşır.",
+ "Üretken model|Generative • Örneklerin ortak dağılımını öğrenir. Bu dağılımdan yeni bir bina tasarımı üretebilir.",
+ "Sınav ipucu|“Karar sınırı” sınıflandırmayı, “dağılımdan örnek çekme” üretimi düşündürür.")
+example("Alarm neden verildi?","Yalnızca sağlam ürünlerle çalışan bir otokodlayıcı, çizik bir yüzeyi pürüzsüz çiziyor. Bu örnek neden incelemeye ayrılabilir?","Gözlenen yüzeyle modelin ürettiği yüzey arasındaki fark büyüdü. Bu, olası bir anomaliye işaret eder.",
+ "Normal örüntü|Model çoğunlukla pürüzsüz yüzeyleri yeniden oluşturmayı öğrendi.",
+ "Fark|Çizik girişte görünüyor, çıktıda kayboluyor. Bu uyuşmazlık yeniden oluşturma kaybını artırabilir.",
+ "Yorum|Hata haritası çiziğin yerini gösterir. Kesin karar için işaretlenen bölge incelenir.")
+section("Üretken modeller ve GAN","spark")
+S("gan","Biri üretir, diğeri ayırt eder","Sahte para basan biriyle onu inceleyen bir uzman düşün. Ian Goodfellow ve ekibinin 2014’te önerdiği <b>üretken çekişmeli ağ</b> (Generative Adversarial Network, GAN) iki ağı karşı karşıya getirir.","G sahte örneği yapar. D, örneğin gerçek veriden gelme olasılığını tahmin eder.",
+ "Üretici · G|Generator • Rastgele bir gürültü vektörünü (z) gerçeğe benzeyen yapay bir örneğe dönüştürür.",
+ "Ayırt edici · D|Discriminator • Gerçek ya da üretilmiş bir örneği inceler. Puanı yükseldikçe örneğin gerçek olduğuna daha fazla güvenir.",
+ "VAE ile farkı|Piksel kaybı bazı VAE çıktılarında bulanıklık yaratabilir. GAN’da öğrenen bir değerlendirici, ince dokuların gerçekçiliği için de sinyal sağlayabilir.")
+S("loop","İki rakip nasıl gelişir?","Her turda önce örnekler karşılaştırılır, sonra oyuncuların amaçlarına göre düzeltme yapılır. G ve D sırayla güncellenir.","D güncellenirken doğru ayrım ödüllendirilir. G güncellenirken D üzerinden gelen hata bilgisi, G’ye daha inandırıcı örnek üretmeyi öğretir.",
+ ["1 · Üret","G, rastgele girdiden sahte örnek üretir"],
+ ["2 · Karşılaştır","D, gerçek ve sahte örneklere puan verir"],
+ ["3 · D turu","G sabitken D ayrımı iyileştirir"],
+ ["4 · G turu","D sabitken G sahtenin puanını yükseltir"])
+F("min","Minimax’ta kim neyi hedefler?","İki ağın ortak bir oyun değeri vardır. Özgün GAN’da <b>D bu değeri maksimize eder</b>, <b>G ise minimize eder</b>. Bir örneğin gerçeklik puanı ile oyunun toplam değeri farklı şeylerdir.","Oyun değerini D büyütür, G küçültür. Sahteye verilen gerçeklik puanının yükselmesi ise G’nin lehinedir.","min<sub>G</sub> max<sub>D</sub> V(D,G) = E<sub>x</sub>[log D(x)] + E<sub>z</sub>[log(1 − D(G(z)))]",
+ "D · Ayırt edici|Gerçeğe yüksek, sahteye düşük gerçeklik puanı verdiğinde doğru ayrım yapar. Bu, oyun değerini yükseltir.",
+ "G · Üretici|Ürettiği örneğin D’ye gerçek görünmesini ister. D sahteye yüksek puan verdiğinde G amacına yaklaşır.",
+ "Şıkları ayır|“G minimize eder” doğru. “G, sahteye verilen gerçeklik puanını düşürür” yanlış. G’nin küçülttüğü şey oyun değeridir.")
+S("lab5","Sahteyi gerçek sanmak kimin işine yarar?","G bir görüntü üretti. D’nin bu görüntüyü ne kadar gerçekçi bulduğunu değiştir. Gerçek örneklere ilişkin kararlar aynı kalsın.","D sahteyi yakalamaya, G ise sahteyi inandırıcı kılmaya çalışır. Aynı örnek için hedefleri birbirine terstir.",
+ "~gan")
+S("nash","İdeal dengede neden 0,5?","Rakip sabitken kimsenin tek başına strateji değiştirip kazancını artıramadığı duruma <b>Nash dengesi</b> denir. GAN’ın idealinde üretilen dağılım gerçek dağılımla eşleşir.","D’nin her örneğe 0,5 vermesi tek başına denge kanıtı sayılmaz. Eğitimsiz bir ayırt edici de kararsız olabilir.",
+ ["Eşit sunum","Gerçek ve sahte örnekler yarı yarıya gelir"],
+ ["Eşleşme","İki dağılım aynıysa kaynağı ele veren ipucu kalmaz"],
+ ["En iyi karar","İdeal D, bu örneklere 0,5 gerçeklik olasılığı verir"])
+S("dc","Vektörden görüntüye nasıl geçilir?","Görüntülerde komşu pikselleri birlikte işleyen <b>derin evrişimli GAN</b> (Deep Convolutional GAN, DCGAN), iki rakibe farklı yönlerde çalışan katmanlar verir.","G görüntüyü büyütür, D görsel özellikleri çıkarır. DCGAN’daki “C” evrişimi belirtir.",
+ "G · Büyüt|Örneğin 100 sayılık z → küçük özellik haritası → ters evrişim (transposed convolution) ile daha büyük görüntü.",
+ "D · İncele|Görüntü → evrişim (convolution) ile kenarlar ve dokular → gerçeklik olasılığı.",
+ "Yardımcı parçalar|BatchNorm ara değerlerin ölçeğini düzenler. ReLU negatifleri sıfırlar, LeakyReLU küçük bir negatif geçiş bırakır. Bunlar eğitimi kolaylaştırabilir.")
+S("mode","Farklı girdiler, aynı çıktı","Gizli kod z üzerinde küçük değişimler yüz ifadesi gibi özellikleri değiştirebilir. Üretici birkaç kolay örneğe saplandığında <b>mod çökmesi</b> (mode collapse) görülür.","Mod çökmesi çeşitlilik kaybıdır. Kaybolan gradyan ise G’ye ulaşan öğrenme sinyalinin zayıflamasıdır.",
+ "Beklenen çeşitlilik|Farklı girdilerle farklı rakamlar görmeyi beklersin. Yüz üreten bir modelde de bazı değişimler gözlük veya gülümseme gibi özellikleri etkileyebilir.",
+ "Mod çökmesi|Girdi ne kadar değişirse değişsin üretici hep “1” çiziyor. Her görüntü gerçekçi görünse bile çeşitlilik kaybolmuştur.",
+ "Zayıf sinyal|D sahteleri çok kolay yakalarsa özgün minimax hedefinde G’ye çok küçük gradyan ulaşabilir. İki ağ arasındaki denge bozulur.")
+S("wgan","Olasılıktan sürekli skora","İki kum yığınını aynı şekle getirmek için ne kadar taşıma gerekir? <b>Wasserstein GAN</b> (WGAN), dağılımlar arasındaki farkı bu taşıma maliyeti fikriyle ele alır.","WGAN’da eleştirmen bir gerçeklik yüzdesi vermez. Daha kullanışlı gradyanlar sağlayabilir, bütün eğitim sorunlarının çözümü garanti edilmez.",
+ "Klasik GAN|D bir örneğe 0 ile 1 arasında olasılık verir.",
+ "Eleştirmen|Critic • Gerçek ve üretilmiş örnekleri alır. Her biri için 0–1 aralığıyla sınırlı olmayan bir skor üretir.",
+ "Dağılım farkı|Uygun kısıt altındaki eleştirmenin ortalama skor farkı Wasserstein (Earth Mover’s) uzaklığını tahmin etmeye yarar. G bu farkı azaltmaya çalışır.")
+S("cgan","İstediğin rakamı ürettir","Rastgele bir rakam yerine özellikle 7 istiyorsan modele isteğini de ver. Buna <b>koşullu GAN</b> (conditional GAN, cGAN) denir.","Koşulu iki ağ da görür. G isteğe göre üretir, D gerçekçiliği verilen istekle birlikte değerlendirir.",
+ ["İstek","Rastgele z ve “7” etiketi"],
+ ["G","Etikete uygun bir 7 görüntüsü üretir"],
+ ["D","Gerçek ya da sahte görüntüyü “7” koşuluyla birlikte inceler"])
+S("pix","Çizimden fotoğrafa eşli çeviri","Bir ev çiziminin tam karşılığı olan fotoğrafı da biliyorsan bir örnek çifti elde edersin. <b>Pix2Pix</b>, bu tür eşli verilerle (paired data) görüntü çevirisi yapan koşullu GAN’dır.","Pix2Pix aynı sahnenin eşlenmiş giriş ve hedefini ister. U-Net ayrıntıyı taşır, PatchGAN yerel gerçekçiliği inceler.",
+ "Eşli veri|Harita ↔ aynı yerin uydu görüntüsü. Girdi görüntüsü üretime koşul olur.",
+ "Üretici · U-Net|Kodlayıcı ve çözücü arasındaki atlamalı bağlantılar (skip connections) kenarlar gibi ince bilgileri aktarır.",
+ "Ayırt edici · PatchGAN|Girdiyle birlikte çıktının küçük bölgelerini, örneğin 70 × 70 piksellik yamaları, ayrı ayrı değerlendirir.")
+S("cycle","Eşleşen fotoğraf yoksa ne olur?","Bir klasörde atlar, başka bir klasörde zebralar var. Birebir çift gerektirmeyen <b>CycleGAN</b>, ileri ve geri dönüşümü birlikte öğrenir.","Döngüsel tutarlılık (cycle consistency) geri gelince aslına benzemeyi ister. İki alanın ayırt edicileri de gerçekçiliği denetler.",
+ ["A · Başlangıç","Bir at fotoğrafı"],
+ ["G · A → B","İlk üretici zebra görünümü kazandırır"],
+ ["F · B → A","İkinci üretici ata geri çevirir"],
+ ["Kontrol","Geri dönen görüntü ilk ata benzemeli. Fark büyürse döngü kaybı artar."])
+example("İki farklı hedefi ayırt et","Bir öğrenci “G minimize ettiğine göre sahte görüntünün gerçeklik puanını düşürmek ister” diyor. Bu yorum neden hatalı?","G oyun değerini minimize ederken ürettiği görüntünün gerçeklik puanının yükselmesini ister. D ise oyun değerini maksimize eder.",
+ "İpucu|Soruda geçen “minimize” sözcüğü ortak oyun değerini anlatıyor.",
+ "Durumu düşün|D sahte görüntüye “gerçek” derse G inandırıcı bir örnek üretmiş demektir.",
+ "Karar|Sahte görüntüye düşük gerçeklik puanı vermek D’nin amacıdır. Öğrenci iki oyuncunun hedeflerini karıştırıyor.")
+const flags=[
+ ['Q, K ve V’nin görevleri','qkv lab3 attf'],
+ ['Transformer mimarisi','self head pos tr blok'],
+ ['BERT’in açılımı ve çalışma mantığı','bert mask gpt'],
+ ['11. hafta · Temsil ve Autoencoder','ssl rep ae identity pca noise loss anomaly map pre limit disc'],
+ ['GAN minimax · G ve D’nin hedefleri','min lab5']
+];
+flags.forEach(([name,ids],i)=>ids.split(' ').forEach(id=>lessons[id].flag=i+1));
+
+ch=chapters[0]
+Q("rnn","RNN’in “az önce ne okudum?” bilgisini bir sonraki adıma taşıyan parçası hangisidir?",
+ "Gizli durum|Önceki parçaların güncellenmiş özetidir.","Softmax|Skorları olasılığa dönüştürür.","Şimdiki girdi|Yalnızca o adımın yeni verisidir.","Sabit terim|Hesaba eklenen öğrenilmiş bir değerdir. Geçmişin özeti burada tutulmaz.")
+Q("zaman","Aynı RNN hücresi beş adım için yan yana çizildiğinde hangi özellik korunur?",
+ "Hücrenin ağırlıkları|Aynı hesap farklı zamanlarda tekrar kullanılır.","Girdinin değeri|Her adım farklı bir kelime alabilir.","Gizli durumun değeri|Özet okunanlara göre güncellenir.","Çıktı olasılıkları|Bağlam değiştikçe olasılıklar değişebilir.")
+Q("kayip","Bir RNN yakın kelimeler arasındaki bağı öğreniyor ama çok önceki kelimelere hata bilgisi zayıf ulaşıyor. Hangi sorun anlatılıyor?",
+ "Kaybolan gradyan|Geriye taşınan öğrenme sinyali giderek küçülür.","Ağırlık paylaşımı|Her adımda aynı parametreleri kullanmaktır. Bu, bir hata türü değildir.","Sözlük dışı kelime|Burada sorun kelimenin bilinmemesiyle ilgili değil.","Konum kodlama|Dizideki sırayı temsil etmeye yarar.")
+Q("kapi","LSTM, bir yolcunun yeni varış şehrini belleğe yazacak. Yeni bilginin belleğe ne kadar alınacağını hangi kapı belirler?",
+ "Giriş kapısı|Yeni aday bilginin ne kadarının kaydedileceğini ayarlar.","Unutma kapısı|Eski varış şehrinin ne kadar korunacağını belirler.","Çıkış kapısı|Bellekteki bilginin o an ne kadar gösterileceğini belirler.","Sıfırlama kapısı|GRU’da yeni aday hazırlanırken geçmişin etkisini ayarlar.")
+Q("gru","GRU’da yeni aday hazırlanırken eski özetin etkisini hangi kapı ayarlar?",
+ "Sıfırlama|Reset gate aday hesaplanırken geçmişi süzer.","Güncelleme|Son durumda eski ile yeni arasındaki karışımı ayarlar.","Çıkış|Ayrı çıkış kapısı LSTM’de bulunur.","Unutma|LSTM’in hücre durumundaki eski bilgiyi süzer.")
+Q("tur","Beş saniyelik bir konuşmaya tek bir duygu etiketi veriliyor. Bu hangi eşleşmedir?",
+ "Many-to-one|Çok sayıda zaman adımı tek karara dönüşür.","One-to-many|Tek girdiden dizi üretilmesi gerekirdi.","Many-to-many|Her iki tarafın da dizi olması gerekirdi.","One-to-one|Ses burada zaman adımlarıyla işlenen bir dizidir.")
+ch=chapters[1]
+Q("hot","One-hot kodlamada bir kelimeyi diğerinden ayıran özellik nedir?",
+ "Tek etkin konumun yeri|Her sözcüğün sözlükte kendine ait bir konumu vardır.","Kelimenin harf sayısı|Uzun ve kısa kelimeler aynı sözlük boyutunu kullanır.","Yakın anlamlı sözcüklerin aynı konumu paylaşması|Farklı sözcüklere farklı konumlar verilir.","Komşu sözcüklerin vektörleri|One-hot kodlaması bağlamdan anlam öğrenmez.")
+Q("emb","Kosinüs benzerliği iki kelime vektörünün hangi özelliğini karşılaştırır?",
+ "Yönlerinin benzerliğini|Benzer yöndeki vektörler yüksek benzerlik alır.","Kelime uzunluğunu|Harf sayısı vektörlerin yönünü belirlemez.","Sözlük sırasını|Sözlükte yan yana gelmek anlam ilişkisi göstermez.","Metinde geçme sayısını|Kullanım sıklığı ile vektörün yönü ayrı özelliklerdir.")
+Q("word","“Bugün ___ yağdı” örneğinde komşulardan “yağmur” tahmin ediliyor. Hangi Word2Vec yönüdür?",
+ "CBOW|Komşular verilip merkez istenir.","Skip-Gram|Merkezden komşulara gider.","GloVe|Birlikte görülme sayılarını kullanır.","FastText alt parçaları|Bu ifade karakterlerden temsil kurmayı anlatır.")
+Q("glove","Derlemdeki tüm yerel pencerelerden birlikte görülme sayıları toplanıyor. Hangi yöntem bu tabloyu doğrudan kullanır?",
+ "GloVe|Global Vectors bu toplu istatistikleri işler.","One-hot|Sözlük konumunu kodlar.","Skip-Gram|Merkezden çevreyi tahmin eder.","CBOW|Çevreden merkezi tahmin eder.")
+Q("oov","FastText, sözlüğünde bulunmayan “kitapçılarımız” için nasıl bir temsil kurabilir?",
+ "Karakter n-gram’larını birleştirerek|Bilinen parçalar yeni sözcüğe katkı verir.","Yeni kelimeyi tek bir sıfırla kodlayarak|Bu yöntem bilinen alt parçaları kullanmaz.","İlk harfi tüm kelime sayarak|Birden fazla parça birlikte kullanılır.","GloVe tablosundaki hazır satırı okuyarak|Sözlük dışı kelime için böyle bir satır olmayabilir.")
+Q("bias","Dil modeli gerçekte hiç yazılmamış bir makaleye ayrıntılı bir kaynakça veriyor. Bu hangi sorundur?",
+ "Halüsinasyon|Akıcı fakat uydurma bir bilgi üretilmiştir.","Önyargı|Önyargıda sistematik bir kalıp yargı aranır.","OOV|Sözlükte olmayan bir kelime sorunu anlatılmıyor.","Seyrek temsil|Çoğu bileşenin sıfır olmasıyla ilgilidir.")
+ch=chapters[2]
+Q("qkv","Dikkat sonucunu hesaplarken ağırlıklar hangi vektörlere uygulanır?",
+ "V · Value|Çıktı, içerik vektörlerinin ağırlıklı toplamıdır.","Q · Query|Sorgu ne arandığını tanımlar.","K · Key|Anahtar sorguyla karşılaştırılır.","Konum kodu|Sıra bilgisini giriş temsiline ekler.")
+Q("attf","Ölçekli nokta çarpımıyla dikkatte skorlar neden softmax’tan önce ölçeklenir?",
+ "Çok büyük skorların dikkati tek bir adaya aşırı yığmasını sınırlamak için|Ölçekleme, skorların büyüklüğünü dengeler.","Sözcüklerin konumunu belirtmek için|Sıra bilgisini konum kodlaması sağlar.","Gelecek sözcükleri gizlemek için|Bu işi nedensel maske yapar.","Değerleri anahtarlara dönüştürmek için|Ölçekleme skorları düzenler. Değerin ve anahtarın görevleri değişmez.")
+Q("self","Çeviri sırasında çözücünün kodlayıcıya başvurduğu çapraz dikkatte kaynaklar nasıldır?",
+ "Q çözücüden, K ve V kodlayıcıdan|Arananı hedef taraf belirler, içerik kaynaktadır.","Q, K ve V aynı hedef diziden|Bu hedef tarafın öz dikkatidir.","Q kodlayıcıdan, K ve V çözücüden|Çeviri yönündeki roller ters çevrilmiş.","Yalnızca V çözücüden|Değerler kaynak temsilinden gelir.")
+Q("head","Çok başlı dikkat hangi avantajı sağlar?",
+ "Farklı temsil alanlarında paralel ilişkiler öğrenir|Başlık çıktıları birleştirilir.","Her başlığa ayrı bir doğru etiket verir|Başlıkların rollerini model öğrenir.","Tüm kelimeleri tek bir sabit vektöre zorlar|Çıktı her konum için oluşturulabilir.","Sıra bilgisini tek başına garantiler|Sıra için konum bilgisi gerekir.")
+Q("pos","Özgün Transformer’da kelimelerin sırası nasıl bildirilir?",
+ "Konum kodlarıyla|Sinüs ve kosinüs tabanlı bilgi girişe eklenir.","Sadece softmax ile|Softmax skorları ağırlığa çevirir.","LSTM hücre hattıyla|Özgün Transformer’da LSTM yoktur.","Başlık sayısını artırarak|Daha çok başlık konum bilgisi oluşturmaz.")
+Q("tr","Özgün Transformer’ın çözücüsünde gelecekteki kelimeleri görmeyi ne engeller?",
+ "Nedensel öz dikkat maskesi|Sonraki konumlarla eşleşmeler engellenir.","Kodlayıcının çift yönlü okuması|Kaynak cümleyi anlamaya yarar.","Konum kodlarının silinmesi|Sırayı belirsizleştirir, erişimi kısıtlamaz.","Çapraz dikkat|Kaynak bilgiye erişim sağlar.")
+Q("bert","BERT’in doğru açılımı hangisidir?",
+ "Bidirectional Encoder Representations from Transformers|İki yönlü kodlayıcı temsilleri anlamına gelir.","Bidirectional Encoder Recurrence from Transformers|R, Recurrence yerine Representations sözcüğüdür.","Bidirectional Embedding Representations from Transformers|E, Encoder sözcüğünü temsil eder.","Binary Encoder Representations from Transformers|B, iki yönü anlatan Bidirectional sözcüğüdür.")
+Q("mask","Özgün BERT’in maskeli dil modellemesinde hedef nedir?",
+ "Seçilmiş konumlardaki özgün parçaları bulmak|İki taraftaki bağlamdan yararlanır.","Yalnızca sıradaki kelimeyi üretmek|Bu GPT tipi nedensel hedeftir.","Her kelimeyi [MASK] ile değiştirmek|Konumların yaklaşık %15’i hedef seçilir.","Elle duygu etiketi toplamak|MLM hedefi doğrudan metinden gelir.")
+ch=chapters[3]
+Q("ssl","Öz gözetimli öğrenmenin belirleyici özelliği nedir?",
+ "Hedef verinin kendisinden türetilir|Örneğin saklanan kelimenin aslı hedeftir.","Kayıp hesaplanmaz|Üretilen hedefle tahmin karşılaştırılabilir.","İnsan her girdiye sınıf atar|Bu klasik gözetimli senaryodur.","Her girdi sıkıştırılmak zorundadır|Kelime tahmini de öz gözetimli olabilir.")
+Q("ae","Dar bir Autoencoder’da girdinin en sıkıştırılmış temsili hangi noktada bulunur?",
+ "Darboğazdaki gizli kodda|Kodlayıcının ürettiği kısa temsil burada bulunur.","Orijinal görüntüde|Henüz bir sıkıştırma yapılmadı.","Çözücünün son çıktısında|Bu çıktı, görüntünün yeniden genişletilmiş hâlidir.","Hata haritasında|Harita, çıktı ile girdi arasındaki farkların yerini gösterir.")
+Q("identity","Kısıtsız ve geniş bir AE, girdiyi aynen kopyalayarak nasıl bir kısa yol öğrenebilir?",
+ "Identity function|Girdi doğrudan kendisine eşlenir.","Anomali eşiği|Karar vermek için kullanılan sınırdır.","Konum kodlama|Dizi sırasını bildirir.","Çapraz dikkat|İki temsil arasında bilgi aktarır.")
+Q("pca","Standart PCA ile doğrusal olmayan AE için hangi ifade doğrudur?",
+ "PCA doğrusal eksenler kullanır, AE kıvrımlı yapılar öğrenebilir|AE’de doğrusal olmayan aktivasyonlar bulunabilir.","PCA mutlaka sigmoid kullanır|PCA doğrusal izdüşüm yapar.","AE her veride daha iyi sonuç verir|Başarı veri ve model seçimine bağlıdır.","PCA insan sınıf etiketi gerektirir|Ana bileşenler sınıf etiketi olmadan bulunur.")
+Q("noise","Bir gürültü gideren AE için doğru girdi ve hedef çifti hangisidir?",
+ "Gürültülü görüntü → temiz görüntü|Ağ bozulmayı kaldırmayı öğrenir.","Temiz görüntü → gürültülü görüntü|Bozulma yönü ters olur.","Gürültülü görüntü → aynı gürültülü görüntü|Paraziti kopyalamak da düşük kayıp verebilir.","Temiz görüntü → sınıf etiketi|Bu sınıflandırma örneğidir.")
+Q("loss","Klasik bir Autoencoder’da yeniden oluşturma kaybı hangi iki öğenin farkını ölçer?",
+ "Girdi ile yeniden oluşturulan çıktı|Model aynı görüntüyü ne kadar iyi geri kurduğunu ölçer.","Girdi ile insanın verdiği sınıf etiketi|Klasik otokodlayıcı için sınıf etiketi gerekmez.","Gizli kod ile sınıf tahmini|Yeniden oluşturma hedefi bir sınıf bulmak değildir.","İki farklı girdinin gizli kodları|Bu, temsillerin benzerliğini karşılaştırır.")
+Q("pre","Katman katman ön eğitimde ilk kodlayıcı hazırlandıktan sonra ne yapılır?",
+ "Kodları sonraki katmana girdi yapılır|Yeni katman bu temsillerle hazırlanır.","Tüm ağırlıklar sıfırlanır|Önceden öğrenilen temsil kaybolur.","Tüm sınıflar silinir|İnce ayar sırasında etiketler kullanılabilir.","İlk çözücü son sınıflandırıcı yapılır|Çözücü yeniden oluşturma için tasarlanmıştır.")
+Q("vae","VAE’nin klasik AE’den temel farkı nedir?",
+ "Girdiye bağlı dağılım parametreleri öğrenir|Bu dağılımdan z örneklenebilir.","Daima tek bir sabit kod verir|Bu tipik klasik AE davranışıdır.","Çözücü kullanmaz|z’den görüntüyü çözücü oluşturur.","Sadece gerçek ve sahteyi ayırır|Bu, GAN’daki D’nin görevidir.")
+ch=chapters[4]
+Q("gan","Klasik GAN’da z girdisini kim alır ve ne üretir?",
+ "G, yapay veri üretir|Gürültüyü örneğe dönüştüren ağ üreticidir.","D, sınıf etiketi üretir|D gerçek veya üretilmiş örneği değerlendirir.","G, yalnızca gerçeklik puanı verir|Bu D’nin görevidir.","D, yeniden çizilmiş veri üretir|D’nin çıktısı bir olasılıktır.")
+Q("min","Özgün GAN minimax ifadesinde oyuncuların hedefi nedir?",
+ "D maksimize, G minimize eder|Aynı V üzerinde karşıt amaçlar vardır.","D minimize, G maksimize eder|Min ve max altındaki oyuncular ters çevrilmiş.","İkisi de maksimize eder|G sahte örnek terimini küçültmek ister.","İkisi de minimize eder|D doğru ayrım yaparak değeri yükseltir.")
+Q("lab5","Ayırt edici D, başarılı bir ayrım yaptığında nasıl puan verir?",
+ "Gerçeğe yüksek, sahteye düşük|Gerçeklik puanı örneğin gerçek görünme derecesini gösterir.","Gerçeğe düşük, sahteye yüksek|Her iki kararı da ters vermiş olur.","İkisine de yüksek|Sahteyi gerçek sanması G’nin işine yarar.","İkisine de eşit|Eşit puan iki türün ayırt edilemediğine işaret edebilir.")
+Q("nash","Gerçek ve üretilen dağılımlar eşleşmişse ve iki tür eşit sıklıkla sunuluyorsa ideal D nasıl davranır?",
+ "İki kaynağı eşit olasılıklı görür|Gerçekle sahteyi ayıran bir ipucu kalmaz. İdeal puan 0,5’tir.","Her görüntüye kesinlikle gerçek der|Görüntülerin yalnızca bir bölümü gerçek kaynaktan gelir.","Her görüntüye kesinlikle sahte der|Gerçek örnekleri de yanlış değerlendirmiş olur.","Her sahte örneği tanır|Dağılımlar eşleştiğinde kusursuz ayrım yapılamaz.")
+Q("mode","Bir GAN, yüzlerce farklı z için aynı yüzün küçük değişimlerini çiziyor. Sorun nedir?",
+ "Mod çökmesi|Çeşitlilik kaybolmuştur.","Çapraz dikkat|Bu, farklı diziler arasında bilgi aktarımıdır.","Gürültü temizleme|Burada bozuk bir görüntü düzeltilmiyor.","Konum kaybı|Sorun sıra bilgisinden kaynaklanmıyor.")
+Q("wgan","WGAN eleştirmeninin çıktısı nasıl yorumlanır?",
+ "Sürekli bir skor|Ortalama skor farkı dağılımları karşılaştırmakta kullanılır.","Zorunlu olarak 0–1 olasılığı|Bu kısıt klasik D’ye aittir.","Yalnızca ikili karar|Skorlar iki değere sıkıştırılmaz.","Yeni bir görüntü|Görüntüyü üretici yapar.")
+Q("cycle","Aynı manzaranın eşleşmiş yaz ve kış görüntüleri yok. Hangi yöntem bu duruma uygundur?",
+ "CycleGAN|Çift olmadan geri dönüş tutarlılığını kullanır.","Standart Pix2Pix|Birebir eşleşen hedef ister.","PCA|Doğrusal boyut indirger.","BERT|Metin temsilleri öğrenir.")
+Q("+cnn","Bir maç videosunda oyuncunun hangi yöne koştuğunu anlamak için CNN ve LSTM nasıl paylaşım yapar?",
+ "CNN kareleri işler, LSTM zaman içindeki değişimi izler|Görsel özellik dizisi belleğe aktarılır.","LSTM yalnızca son kareyi işler|Hareket için önceki karelere de ihtiyaç vardır.","CNN her kareyi rastgele sıralar|Bu yön bilgisini bozabilir.","LSTM yalnızca renkleri sayar|Buradaki rolü zamansal ilişki kurmaktır.")
+Q("+qkv","Bir dikkat mekanizmasında sorgu ve anahtarlar aynı kalıyor. Yalnızca aktarılan içerikler değişiyor. Hangisi doğrudur?",
+ "Ağırlıklar aynı kalır, çıktı değişebilir|Q ile K aynı uyumu verir. Sonuca katılan V’ler ise değişmiştir.","Ağırlıklar mutlaka değişir|Ağırlıklar sorgu ve anahtarlardan bulunur.","Çıktı mutlaka aynı kalır|İçerik değişince aynı ağırlıklarla başka bir sonuç oluşabilir.","Anahtarlar sorguya dönüşür|K ve Q’nun rolleri değişmez.")
+Q("+anomaly","Normal işlemlerle hazırlanmış bir AE, yeni kart işleminde çok yüksek kayıp veriyor. En uygun yorum nedir?",
+ "İşlem incelenmesi gereken bir adaydır|Normal örüntüden sapma olabilir.","Sahtekârlık kesinleşmiştir|Olağan dışı ama geçerli bir işlem olabilir.","Model işlemi kusursuz kurmuştur|Kusursuz kurulumda hata düşük olur.","Kayıp doğrudan sahtekârlık olasılığıdır|Yeniden oluşturma hatası doğrudan olasılık değildir.")
+Q("+word","Nadir bir sözcüğün çevresindeki kelimeler tek tek hedefleniyor. Hangi yaklaşım bu işi yapar?",
+ "Skip-Gram|Merkezden çevreyi tahmin eder, nadir sözcüklerde yararlı olabilir.","CBOW|Çevreden merkeze gider.","One-hot|Kodlamadır, tahmin yönü tanımlamaz.","PCA|Doğrusal izdüşüm yöntemidir.")
+Q("+min","D sabit tutuluyor, G ise daha gerçekçi örnekler üretmeye başlıyor. G hangi kararları doğrudan etkileyebilir?",
+ "D’nin üretilmiş örneklere verdiği kararları|G değişince D’nin incelediği yapay görüntüler değişir.","Yalnızca gerçek fotoğraflara verilen kararları|Gerçek fotoğrafları G üretmez.","Aynı gerçek fotoğrafların puanlarını da değiştirir|D ve gerçek fotoğraflar aynı kaldı.","Hiçbir kararı etkileyemez|D sabit kalsa da değişen görüntülere farklı puan verebilir.")
+Q("+bptt","“mer” sonrası tahmin hatasının ilk harfteki hesapla bağlantısı hangi yöntemle izlenir?",
+ "BPTT|Zamanda açılmış hesap boyunca geriye gider.","Softmax|Tahmin skorlarını olasılıklara çevirir.","One-hot|Harf kimliğini kodlayabilir.","Konum kodlama|Konumu temsil eder, hata taşımaz.")
+Q("+bert","“Bidirectional ___ Representations from Transformers” boşluğunu ve mimariyi doğru tamamlayan seçenek hangisidir?",
+ "Encoder · çift yönlü kodlayıcı|BERT iki taraftan bağlam toplar.","Encoder · yalnızca geçmişe bakan çözücü|Kelime doğru olsa da mimari GPT tipidir.","Embedding · çift yönlü kodlayıcı|Açılımdaki E, Encoder olmalıdır.","Encoding · tekrarlayan hücre|BERT Transformer kodlayıcıları kullanır.")
+Q("+map","Bir ürün fotoğrafındaki kusurun tam konumu isteniyor. Hangi çıktı en yararlıdır?",
+ "Piksel bazlı hata haritası|Her konumdaki farkın büyüklüğünü gösterir.","Tek bir yeniden oluşturma kaybı|Genel uyuşmazlığı özetler, konumu göstermez.","Gizli kodun boyutu|Yalnızca temsilin ne kadar yer tuttuğunu anlatır.","Eğitimde kullanılan örnek sayısı|Yeni görüntüdeki kusurun yerini belirtmez.")
+Q("+token","Bilinen harflerden oluşmuş çok sayıda yeni kelime var. Karakter tabanlı modelin bedeli nedir?",
+ "Daha uzun diziler işlemesi|Az sayıda sembolle çok adım gerekebilir.","Her kelime için sözlük satırı istemesi|Karakter düzeyinde harfler yeterlidir.","Kelimeye göre kesinlikle daha büyük sözlük|Harf sözlüğü genellikle küçüktür.","Yeni kelimeleri yazamaması|Bilinen karakterleri yeni sırayla birleştirebilir.")
+Q("+pix","Eşli harita ve uydu görüntüleriyle çalışan Pix2Pix’te küçük bölgelerin gerçekçiliğini hangi parça denetler?",
+ "PatchGAN|Ayırt edici yerel yamaları değerlendirir.","U-Net|Üretici olarak görüntüyü dönüştürür.","GRU|Sıralı bilgiyi taşır.","FastText|Kelime parçalarından vektör kurar.")
+Q("+gru","Bir ağın tek bir gizli durumu, sıfırlama ve güncelleme kapıları var. Ayrı bir hücre durumu yok. Bu hangi yapı?",
+ "GRU|İki kapılı tek durumlu yapıdır.","Klasik LSTM|Ayrı bir hücre durumu ve üç ana kapı bulunur.","Basit RNN|Bu iki kapıya sahip değildir.","Transformer|Tekrarlayan hücre kullanmaz.")
+Q("+tr","Bir çeviri modeli eğitimde birçok hedef konumunu birlikte işliyor. Yeni metin üretirken neden sırayla ilerleyebilir?",
+ "Yeni parça önceki üretilen parçalara bağlıdır|Eğitimde bilinen hedefler üretimde henüz yoktur.","Kodlayıcı mutlaka RNN içerir|Transformer’da tekrarlayan hücre gerekmez.","Her adımda ağırlıklar silinir|Aynı öğrenilmiş parametreler kullanılır.","Tüm dikkat başlıkları sırayla çalışır|Başlıklar paralel hesaplanabilir.")
+Q("+limit","Bir AE eğitim örneklerini iyi çiziyor ama rastgele seçilen z’ler anlamsız çıktılar veriyor. Olası neden nedir?",
+ "Gizli uzayda öğrenilmemiş bölgeler var|Yeniden oluşturma her noktaya anlam yüklemez.","Çözücü girdi almaz|Çözücü z alır.","MSE her zaman sıfırdır|Verilen bilgi bunu göstermiyor.","Her AE olasılık dağılımı dayatır|Klasik AE için böyle bir zorunluluk yoktur.")
+Q("+bias","Bir model sistematik olarak yöneticileri aynı cinsiyetle eşleştiriyor. Hangi kavram öne çıkar?",
+ "Önyargı|Eğitimdeki kalıplar temsilde tekrarlanabilir.","OOV|Burada eksik sözlük kaydı sorunu yok.","Halüsinasyon|Belirleyici ipucu tekrarlanan grup kalıbıdır.","Darboğaz|Kodun boyutu hakkında bilgi verilmemiş.")
+Q("+dc","DCGAN üreticisinde küçük bir özellik haritasını büyütmek için notlarda hangi işlem öne çıkıyor?",
+ "Ters evrişim|Transposed convolution uzamsal boyutu büyütebilir.","PatchGAN|Yerel gerçekçiliği değerlendirir.","Softmax|Skorları olasılığa dönüştürür.","Reset gate|GRU’da geçmiş bilgisini süzer.")
+Q("+kapi","Bir LSTM eski bilgiyi koruyor, yeni bilgi yazmıyor ve o anda belleği dışarıya çok az yansıtıyor. Bu durum nasıl açıklanır?",
+ "Hücre durumu korunmuş, çıkış kapısı büyük ölçüde kapanmıştır.|Belleğin sakladığı bilgi ile o anda gösterdiği bilgi farklı olabilir.","Unutma kapısı eski bilgiyi tamamen silmiştir.|Senaryoda eski bilginin korunduğu söyleniyor.","Giriş kapısı yeni bilgiyi belleğe yazmıştır.|Senaryoda yeni bilgi eklenmiyor.","Hücre durumu ile çıktı her zaman aynıdır.|Çıkış kapısı ikisinin farklı olmasını sağlar.")
+Q("+gpt","“Kışın hava …” ifadesini yalnızca sol bağlama bakarak adım adım sürdürecek mimari hangisidir?",
+ "GPT tipi çözücü|Nedensel öz dikkat sıradaki tokenı üretmeye uygundur.","BERT’in özgün MLM hedefi|Seçili boşluğu iki yönden doldurur.","GloVe tablosu|Sözcük temsili sağlar, üretim döngüsü kurmaz.","PCA|Boyut indirgeme yöntemidir.")
+Q("+vae","VAE’de aynı fotoğraf kodlandığında çözücüye neden farklı kodlar gidebilir?",
+ "Kodlayıcının tarif ettiği dağılımdan farklı örnekler seçilebilir.|Aynı girdi için birden fazla olası kod vardır.","Her seferinde başka bir sınıf etiketi verilir.|Örnekleme sınıf etiketi gerektirmez.","Çözücü gerçek ve sahte kararı verir.|Bu, GAN’daki ayırt edicinin görevidir.","Kodlayıcı ham görüntüyü olduğu gibi kopyalar.|VAE kodlayıcısı bir dağılımın özelliklerini üretir.")
+Q("+lm","Bir yorumdan tek duygu etiketi üretirken embedding katmanını LSTM’den önce kullanmanın amacı nedir?",
+ "Kelimeleri yoğun vektör dizisine çevirmek|LSTM bu vektörleri sırayla işler.","Gelecekteki hataları sıfırlamak|Vektör oluşturmak doğruluğu garanti etmez.","Sözcük sırasını silmek|LSTM sıra bilgisini kullanır.","Etiketi önceden belirlemek|Etiket tüm dizi değerlendirildikten sonra tahmin edilir.")
+Q("+cgan","Bir GAN’dan belirli bir rakam üretmesi isteniyor. Standart koşullu yapıda sınıf bilgisi nereye verilir?",
+ "Hem G hem D’ye|G koşula göre üretir, D koşulla birlikte inceler.","Sadece G’ye|D’nin de koşulla uyumu incelemesi beklenir.","Sadece D’ye|G’ye hangi rakamı üreteceği bildirilmelidir.","Hiçbirine|Sınıfı kontrol edecek koşul eksik kalır.")
+
+function signal(sw){
+ const sequence=sw?'68 °C’den 42 °C’ye düştü.':'42 °C’den 68 °C’ye yükseldi.';
+ return `<section class="signal" aria-label="İşlemci sıcaklığı zaman serisi">
+ <div class="between"><div class="signal-title">${I('wave')}İşlemci sıcaklığı<small>Temsili veri</small></div>${B(I('swap')+'Sırayı ters çevir','lab:race:'+(1-sw),'soft','aria-pressed="'+!!sw+'"')}</div>
+ <div class="plot" id="series"></div>
+ <div class="measurement"><b>${I(sw?'fall':'rise')}${sw?'−':'+'}26 °C</b><span class="change">Sıcaklık ${sequence}</span><span class="stamp">12 ölçüm · 10 dk aralıkla</span></div>
+ </section>`;
+}
+function drawSignal(){
+ const area=$('#series');if(!area)return;
+ const data=[42,45,51,49,47,56,60,55,58,64,62,68];if(st.labs.race)data.reverse();
+ const w=area.clientWidth,h=area.clientHeight,left=42,right=w-33,top=24,base=h-32,dx=(right-left)/11;
+ const y=t=>base-(t-40)/30*(base-top),x=i=>left+dx*i;
+ const times=data.map((_,i)=>pad(9+Math.floor(i/6))+':'+pad(i%6*10));
+ const d=data.map((t,i)=>(i?'L':'M')+x(i)+' '+y(t)).join(' ');
+ const grid=[40,50,60,70].map(t=>`<path class="grid" d="M${left} ${y(t)}H${right}"/><text x="1" y="${y(t)+4}">${t}°</text>`).join('');
+ const pins=data.map((t,i)=>`<g class="pin ${i===11?'selected':''}" data-sample="${i}" role="img" tabindex="0" aria-label="${times[i]}, ${t} derece">
+ <g class="detail"><path class="guide" d="M${x(i)} ${y(t)+5}V${base}"/><circle class="spike" cx="${x(i)}" cy="${y(t)}" r="12"/><text class="selection" x="${x(i)}" y="${y(t)-16}" text-anchor="middle">${t} °C</text></g>
+ <circle class="point" cx="${x(i)}" cy="${y(t)}" r="4"/>
+ <text class="time" x="${x(i)}" y="${h-5}" text-anchor="middle">${times[i]}</text>
+ <rect x="${x(i)-dx/2}" y="0" width="${dx}" height="${h}" fill="transparent"/></g>`).join('');
+ area.innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="group" aria-label="Sıcaklığın zamana göre değişimi"><defs><linearGradient id="trace-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--plotfill)" stop-opacity=".28"/><stop offset="1" stop-color="var(--plotfill)" stop-opacity=".015"/></linearGradient></defs>${grid}<path fill="url(#trace-fill)" d="${d} L${right} ${base}H${left}Z"/><path d="${d}" class="trace"/>${pins}</svg>`;
+ const pick=i=>area.querySelectorAll('.pin').forEach((g,j)=>g.classList.toggle('selected',j===i));
+ area.querySelectorAll('.pin').forEach((g,i)=>{g.onpointerenter=g.onfocus=()=>pick(i);g.onblur=()=>pick(11)});
+ area.onpointerleave=()=>pick(11)
+}
+const paths={
+sun:'M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5',moon:'M20.5 14.8A9 9 0 0 1 9.2 3.5a9 9 0 1 0 11.3 11.3Z',rise:'M2 17l7-7 4 4 8-8M14 6h7v7',fall:'M2 7l7 7 4-4 8 8M14 18h7v-7',
+wave:'M2 12h3l3-9 5 18 3-12 2 3h4',message:'M4 4h16v13H9l-5 4z M8 8h8 M8 12h5',network:'M12 2l4 4-4 4-4-4zM6 14l4 4-4 4-4-4z M18 14l4 4-4 4-4-4z M12 10v2H6v2 M12 12h6v2',layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',spark:'M10 4q0 9 8 10-8 1-8 9-1-8-9-9 8-1 9-10zM19 2v7M16 5.5h6',
+book:'M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15',test:'M9 5H5a1 1 0 0 0-1 1v15h16V5h-5M9 3h6v4H9zM8 14l3 3 5-6',undo:'M3 5v6h6M3 11a9 9 0 1 1 2 7M12 8v5l3 2',bookmark:'M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5z',info:'M12 22A10 10 0 1 0 12 2a10 10 0 0 0 0 20M12 11v6M12 7v.4',panel:'M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2M9 4v16',flag:'M5 22V4q4-3 8-1t8 0v11q-4 2-8 0t-8 1',expand:'M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6',right:'M9 5l7 7-7 7',down:'M5 9l7 7 7-7',arrow:'M4 12h16M13 5l7 7-7 7',back:'M20 12H4m7-7-7 7 7 7',list:'M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1',check:'M4 12l5 5L20 6',done:'M12 22A10 10 0 1 0 12 2a10 10 0 0 0 0 20M7 12l3 3 7-7',x:'M6 6l12 12M6 18L18 6',swap:'M4 8h16l-4-4M20 16H4l4 4',lamp:'M9 18c0-3-4-4-4-9a7 7 0 1 1 14 0c0 5-4 6-4 9H9M10 21h4M10 9l2 2 2-2M12 11v6',play:'M10 3v2M3 10h2M5 5l1.5 1.5M15 5l-1 1M6 14l-1 1M10 10l11 4-5 2-2 5z',save:'M5 3h11l5 5v13H3V3zM8 3v6h8V3M8 21v-7h8v7',input:'M3 5h18v14H3zM3 10h18M9 10v9',focus:'M12 22A10 10 0 1 0 12 2a10 10 0 0 0 0 20M12 17A5 5 0 1 0 12 7a5 5 0 0 0 0 10M12 12v.1'
+};
+const I=(k,c='')=>`<svg class="ico ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
+const $=s=>document.querySelector(s),fmt=(n,d=2)=>n.toFixed(d).replace('.',','),pad=n=>String(n).padStart(2,'0'),alpha=i=>'ABCD'[i];
+const key='dl-final-tr-v1',clean=()=>({page:{mode:'slide',id:'sira'},last:'sira',read:{},marks:[],answers:{},errors:[],round:{},where:{},labs:{},theme:'dark',large:false,wide:false,review:null});
+let st=clean(),stored=true;
+try{Object.assign(st,JSON.parse(localStorage.getItem(key)||'{}'))}catch{stored=false}
+if(!st.earlier){
+ st.earlier={};
+ const revised=["b0-2","b0-3","b1-0","b1-1","b2-1","b3-1","b3-5","b4-2","b4-3","d1","d4","d7","d15","d17"];
+ for(const id of revised){
+   if(st.answers[id]!=null){st.earlier[id]=st.answers[id];delete st.answers[id]}
+   if(st.page.mode==='retry'&&st.page.id===id)delete st.page.ans
+ }
+}
+function save(){try{localStorage.setItem(key,JSON.stringify(st));stored=true}catch{stored=false}}
+const B=(title,action,cls='',extra='')=>`<button type="button" class="${cls}" data-act="${action}" ${extra}>${title}</button>`;
+const icon=(name,act,label,cls='iconplain')=>B(I(name),act,cls,'title="'+label+'" aria-label="'+label+'"');
+function rows(lines){return '<div class="rows">'+lines.map(x=>{let [l,r]=x.split('|');return '<div><b>'+l+'</b><span>'+r+'</span></div>'}).join('')+'</div>'}
+function flow(arr){return '<div class="flowbox">'+arr.map(([l,r],i)=>`<div class="node">${I(i===0?'input':i===arr.length-1?'focus':i===1?'layers':'network')}<b>${l}</b><span>${r}</span></div>`).join(I('arrow'))+'</div>'}
+function lab(name){
+ let v=st.labs[name]??(name==='gan'?30:name==='noise'?1:0);
+ const tap=(label,n,cls='')=>B(label,'lab:'+name+':'+n,cls|| (v===n?'sel':''),'aria-pressed="'+(n===v)+'"');
+ const tabs=(arr,steps=false)=>'<div class="tabs">'+arr.map((x,i)=>tap(x,i,steps&&i<v?'passed':'')).join('')+'</div>';
+ const word=(s,c='')=>'<span class="word '+c+'">'+s+'</span>',box=x=>'<div class="lab">'+x+'</div>',result=x=>'<div class="res">'+x+'</div>',small=x=>'<small>'+x+'</small>';
+ switch(name){
+ case 'race':return signal(v);
+ case 'memory':{
+ const states=[
+ ['“Fransa” özete girer.','Giriş kapısı ülke bilgisini hücre durumuna yazar.','Güncelleme kapısı yeni ülke bilgisini gizli duruma alır.'],
+ ['Ülke adı ve yeni sözcük aynı özette birleşir.','Unutma kapısı ülkeyi korur, giriş yeni ayrıntıyı seçer.','Eski ülke bilgisiyle “büyüyen” bilgisi harmanlanır.'],
+ ['“Ece” ile özet yeniden değişir.','Ülke bellekte kalırken çıktıda kişi adı öne çıkabilir.','Sıfırlama kapısı adayın hangi geçmişe bakacağını ayarlar.'],
+ ['Yeni bilgi arttıkça ülke ipucu zayıflayabilir.','Ülkeyi tutup gereksiz bilgiyi az yazabilir.','Güncelleme eski özete daha çok pay ayırabilir.'],
+ ['“Genellikle” işlenir. Uzak bilgiyi korumak zor olabilir.','Çıkış kapısı saklanan ülke ipucunu çıktıya yansıtır.','Tek özette önceki bilgiyle yeni ipucu birleşir.'],
+ ['Ülke zayıfladıysa tahmin belirsiz kalabilir.','“Fransa” korunmuşsa “Fransızca” güçlü bir adaydır.','Özet ülkeyi koruduysa “Fransızca” tahmin edilebilir.']
+ ][v];
+ return box(tabs(['Fransa’da','büyüyen','Ece','evde','genellikle','…'],true)+rows(['RNN','LSTM','GRU'].map((x,i)=>x+'|'+states[i]))+'<div class="between">'+tap(v?'Önceki kelime':'Son adımı gör',v?v-1:5,'outline')+small((v+1)+' / 6 · Temsili akış')+tap(v===5?'Başa dön':'Sonraki kelime '+I('arrow'),(v+1)%6,'soft')+'</div>')}
+ case 'word':return box(tabs(['CBOW','Skip-Gram'])+'<div class="box">'+word(v?'sıcak ?':'sıcak')+I(v?'back':'arrow')+word(v?'çorba':'çorba ?','sel')+I(v?'arrow':'back')+word(v?'içti ?':'içti')+'</div>'+result(v?'Merkez “çorba” verilir. Komşuları tahmin edilir.':'“Sıcak” ve “içti” verilince ortadaki “çorba” aranır.')+'<p>'+(v?'Skip-Gram her komşu için ayrı tahmin yapar. Nadir kelimeler ve küçük veri kümelerinde yararlı olabilir.':'Sürekli kelime çantası (Continuous Bag of Words) komşuları birleştirir. Genellikle hızlıdır ve sık sözcüklerde iyi çalışır.')+'</p>');
+ case 'attention':{
+ const words=['Deniz','raporu','sundu'],info=['Eylemi yapan kişi','Sunulan belge','Yapılan eylem'];
+ let data=[[2,0,0],[0,2,0],[0,0,2],[0,0,0]][v],sum=data.reduce((a,x)=>a+Math.exp(x),0),w=data.map(x=>Math.exp(x)/sum);
+ return box(tabs(['Kim?','Neyi?','Ne yaptı?','Eşit ilgi'])+'<div class="attgrid">'+['Kelime','Dikkat ağırlığı','Taşınan bilgi'].map(small).join('')+w.map((a,i)=>'<b class="'+(i===v?'teal':'')+'">'+words[i]+'</b><div class="meter" role="img" aria-label="'+(v===3?'Eşit':i===v?'Yüksek':'Düşük')+' ağırlık"><i style="width:'+a*100+'%"></i></div><span>'+info[i]+'</span>').join('')+'</div>'+result(['“Kim?” sorusunda Deniz’in bilgisi öne çıkar.','“Neyi?” sorusunda raporun bilgisi öne çıkar.','“Ne yaptı?” sorusunda “sundu” fiili öne çıkar.','Üç kelimenin bilgisi de aynı ağırlıkla aktarılır.'][v])+small('Bu örnekteki ağırlıklar temsilidir. Düşük ağırlıklı kelimeler de sonuca katkı yapar.'))}
+ case 'transformer':return box(tabs(['1 · Kodlayıcı','2 · Çözücü','3 · Üretim'],true)+[
+ '<div class="box">'+word('We analyze data')+I('arrow')+word('Öz dikkat','sel')+I('arrow')+word('3 bağlam vektörü')+'</div>',
+ '<div class="box">'+word('Veriyi')+I('arrow')+word('Maskeli dikkat','sel')+I('arrow')+word('Kaynağa çapraz dikkat')+'</div>',
+ '<div class="box">'+word('Skorlar')+I('arrow')+word('Softmax','sel')+I('arrow')+word('Veriyi inceliyoruz')+'</div>'][v]+result(['Konum bilgisi eklenir. Kodlayıcı tüm kaynak sözcüklerin ilişkilerini birlikte işler.','Çözücü hedefte yalnızca yazılmış parçaları görür. Ardından sorgusunu kaynak temsilleriyle eşleştirir.','Sıradaki parça seçilip hedefe eklenir. Bitiş işareti gelene kadar çözücü yine çalışır.'][v]));
+ case 'mask':return box('<h3>“Ekip toplantıyı gelecek '+(v===1?'haftaya':'[MASK]')+' erteledi.”</h3>'+tabs(['Maskele','haftaya','haftanın','haftadan'])+result(['Bağlamı iki yönden oku ve uygun sözcüğü seç.','Doğru. “Gelecek” zaman aralığına, “erteledi” ise yönelme ekine işaret ediyor.','“Haftanın” bir tamlama başlatır. Sonrasında bir isim bekleriz.','“Haftadan” başlangıç bildirir. Cümlede ise toplantının hangi zamana ertelendiği soruluyor.'][v])+small('Bu örnekte hedef, özgün metinde saklanan sözcüktür.'));
+ case 'hourglass':{
+ let nodes=[7,5,3,2,3,5,7].map((n,i)=>Array.from({length:n},(_,j)=>[75+100*i,77+19*(j-(n-1)/2)]));
+ return box('<svg role="img" aria-label="784 boyuttan 16 boyuta sıkıştırıp 784 boyuta dönen simetrik ağ" class="hour" viewBox="0 0 750 177">'+nodes.slice(1).map((a,i)=>a.map(([x,y])=>nodes[i].map(([X,Y])=>'<line x1="'+X+'" y1="'+Y+'" x2="'+x+'" y2="'+y+'"/>').join('')).join('')).join('')+nodes.map((a,i)=>a.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="6.8" style="fill:'+((i===3?1:i<3?0:2)===v?'var(--plot)':i===3?'var(--cyan)':'var(--dim)')+'"/>').join('')+'<text x="'+a[0][0]+'" y="168" font-size="16" text-anchor="middle" font-weight="600" fill="var(--copy)">'+[784,256,64,16,64,256,784][i]+'</text>').join('')+'</svg>'+tabs(['Kodlayıcı · Encoder','Darboğaz · Bottleneck','Çözücü · Decoder'])+result(['X → z • 784 pikseli 256 ve 64 ara katmanlarından geçirip 16 sayıya indirir.','z • Gizli uzaydaki (latent space) 16 bileşen, görüntüden korunan bilgiyi taşır.','z → X′ • 16 sayıdan hareketle 64, 256 ve 784 boyutlarına genişler.'][v])+small('Düğümler şematiktir. Alttaki sayılar örnek katman boyutlarıdır.'))}
+ case 'noise':{
+ let target='000000000001111100001101100001101100001111100001101100001101100001111100000000000'.split('').map(Number);
+ let input=target.map((x,i)=>[0,6,16][v]>(i*37+8)%81?1-x:x);
+ let out=input.map((x,i)=>{let j=9*Math.floor(i/9)+8-i%9;let votes=x+input[j]+input[80-i]+input[80-j];return votes===2?x:+(votes>2)});
+ let loss=a=>a.filter((x,i)=>x!==target[i]).length;
+ const pix=(arr,label)=>'<div><b>'+label+'</b><div class="pix">'+arr.map(n=>'<i style="background:'+(n?'var(--plot)':'var(--grid)')+'"></i>').join('')+'</div></div>';
+ return box(tabs(['Temiz','Az gürültü','Çok gürültü'])+'<div class="matrix">'+pix(input,'Girdi')+I('arrow')+pix(out,'Yeniden oluşturulan')+I('swap')+pix(target,'Temiz hedef')+'</div>'+result(!loss(input)?'Giriş temiz. Çıktı hedefle aynı.':loss(out)<loss(input)?'Filtre gürültüyü azalttı. Çıktı temiz hedefe daha yakın.':'Filtre bu örneği iyileştiremedi.')+small('Temsili 9 × 9 görüntü. Bu örnekte ağ çalıştırılmıyor. Basit bir filtre, simetrik konumlardaki piksellerin çoğunluğuna göre 8 rakamını yeniden kuruyor.'))}
+ case 'gan':return box('<div class="between"><b>D’nin sahte görüntüye verdiği gerçeklik puanı</b><b id="fake" class="teal"></b></div><input aria-label="Sahte görüntünün gerçeklik puanı" type="range" min="1" max="99" value="'+v+'" id="gan"><div class="between"><span>Sahte görünüyor</span><span>Gerçek görünüyor</span></div><div class="res" id="gan-result" role="status"></div><p id="gan-why"></p>'+small('Temsili bir karar. Tek bir örneğe bakarak iki ağın dengeye ulaştığı söylenemez.'))
+ }
+}
+function calcGAN(){
+ const range=$('#gan');if(!range)return;
+ let p=Number(range.value),i=p<40?0:p>60?2:1,tag=['Düşük','Orta','Yüksek'][i];
+ $('#fake').textContent=tag;range.setAttribute('aria-valuetext',tag);
+ $('#gan-result').textContent=['D sahteyi yakalıyor. Bu karar D’nin lehine.','D kararsız. Görüntü hakkında güçlü bir kanaati yok.','G görüntüyü inandırıcı kılmış. Bu karar G’nin lehine.'][i];
+ $('#gan-why').textContent=['Sahteye düşük puan vermek, D’nin doğru ayrım yapma ve oyun değerini yükseltme hedefiyle uyumludur.','Puanı sağa kaydırırsan G’nin istediği karara, sola kaydırırsan D’nin istediği karara yaklaşırsın.','Sahteye yüksek puan verilmesi G’nin istediği sonuçtur. Bu puan yükseldikçe ortak oyun değeri düşer.'][i]
+}
+
+const all=Object.values(lessons), modal=$('#modal');
+const listFor=c=>c===5?exam:chapters[c].quiz;
+const setTitle=c=>c===5?'Karma deneme':chapters[c].title;
+function getC(){let p=st.page;return p.mode==='slide'?lessons[p.id].c:p.c??-1}
+function correct(q){return (st.earlier[q.id]??st.answers[q.id])===0}
+function answered(q){return st.earlier[q.id]!=null||st.answers[q.id]!=null}
+function full(c){return listFor(c).every(answered)}
+function resume(c){return st.where[c]||{mode:'slide',id:chapters[c].slides[0].id}}
+function nav(page){
+ if(modal.open)modal.close();st.page=page;
+ if(page.mode==='slide'){st.last=page.id;st.where[lessons[page.id].c]=page}
+ if(['quiz','summary'].includes(page.mode))st.where[page.c]=page;
+ if(page.mode==='retry')st.review=page;
+ save();render();window.scrollTo(0,0);$('#app h1')?.focus({preventScroll:true})
+}
+const slide=id=>nav({mode:'slide',id}),quiz=(c,n=0)=>nav({mode:'quiz',c,n}),summary=c=>nav({mode:'summary',c});
+function shell(){
+ const dark=st.theme!=='light';document.documentElement.dataset.theme=dark?'dark':'light';
+ let c=getC(),m=st.page.mode,n=Object.keys(st.read).length,frac=Math.round(n/all.length*100);
+ document.body.classList.toggle('wide',st.wide);document.body.classList.toggle('large',!!st.large);
+ $('#side').innerHTML=`<div class="brand"><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><g stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" fill="none"><path d="M2 11L18 3l16 8-16 8z" fill="currentColor" fill-opacity=".15"/><path d="M2 17.8l16 8 16-8M2 24.8l16 8 16-8M18 19v14M10 7l16 8M26 7l-16 8"/></g></svg><div>Derin Öğrenme<small>Finale hazırlık</small></div></div>
+ <div class="nav"><div class="cap">Bölümler</div>${chapters.map((ch,i)=>B('<span class="num">'+(ch.slides.every(s=>st.read[s.id])&&full(i)?I('check'):pad(i+1))+'</span>'+ch.title,'chapter:'+i,c===i?'active':'')).join('')}</div>
+ <div class="nav"><div class="cap">Çalışma alanı</div>${B(I('test')+'Karma deneme<span class="count">'+exam.length+'</span>','exam',c===5?'active':'')}${B(I('undo')+'Yanlışlarım<span class="count '+(st.errors.length?'red':'')+'">'+st.errors.length+'</span>','errors',['errors','retry'].includes(m)?'active':'')}${B(I('bookmark')+'Kaydettiklerim<span class="count">'+st.marks.length+'</span>','marks',m==='marks'?'active':'')}</div>
+ <div class="bottom"><div class="between"><b>Ders ilerlemesi</b><b class="teal">%${frac}</b></div><div class="track"><i style="width:${frac}%"></i></div><small>${n} / ${all.length} slayt tamamlandı</small><small style="margin-top:11px" class="${stored?'':'red'}">${I(stored?'done':'info')}${stored?'Cihaza kaydedildi':'Kalıcı kayıt engellendi'}</small></div>
+ <div class="info">${B(I('info')+'Kullanım ve kaynaklar','info')}</div>`;
+ $('#bar').innerHTML=icon('panel','wide',st.wide?'Menüyü aç':'Menüyü gizle')+'<div class="vr"></div><div class="crumb">'+(c>=0&&c<5?'<span>Bölüm '+pad(c+1)+'</span>'+I('right')+B(chapters[c].title+I('down'),'contents:'+c,'','title="Slayt listesi"'):B((c===5?'Karma deneme':m==='marks'?'Kaydettiklerim':'Yanlışlarım')+I('down'),'contents:'+c))+'</div><div class="spacer"></div>'+B(I('flag','red')+'Sınav konuları','flags','tool')+B(I('layers')+'Hızlı tekrar','formula','tool')+'<span class="vr"></span>'+B('Aa','size','iconplain font-size-toggle','title="'+(st.large?'Normal yazı boyutu':'Yazıyı büyüt')+'" aria-label="Büyük yazı" aria-pressed="'+!!st.large+'"')+icon(dark?'sun':'moon','theme',dark?'Açık moda geç':'Koyu moda geç')+icon('expand','screen','Tam ekran');
+}
+const head=(ico,label,add='',action='')=>'<div class="between"><div class="eyebrow">'+I(ico)+label+add+'</div>'+action+'</div>';
+const hint=(text,sol=false)=>'<div class="hint '+(sol?'solve':'')+'">'+I(sol?'done':'lamp')+'<div><strong>'+(sol?'Çözüm':'Ana fikir')+'</strong>'+text+'</div></div>';
+function progress(n,total,action){
+ return '<div class="steps">'+B(I('list')+'<span><b>'+(n+1)+'</b> / '+total+'</span>',action,'','title="Listeyi aç"')+'<div class="segments">'+Array.from({length:total},(_,i)=>'<i class="'+(i===n?'on':i<n?'past':'')+'"></i>').join('')+'</div></div>'
+}
+function foot(prev,center,next,label='Sonraki',disabled=false){
+ return '<div class="between navline">'+B(I('back')+'Önceki',prev||'noop','outline',(!prev?'disabled ':'')+'id="prev"')+center+B(label+I('arrow'),next,'primary',(disabled?'disabled ':'')+'id="next"')+'</div>'
+}
+function lesson(s){
+ let inter=String(s.body[0]).startsWith('~'),marked=st.marks.includes(s.id),num=chapters[s.c].slides.length,
+ content=inter?'<div id="lab" aria-live="polite">'+lab(s.body[0].slice(1))+'</div>':Array.isArray(s.body[0])?flow(s.body):rows(s.body);
+ return '<article class="card">'+
+ '<div>'+head(s.example?'test':inter?'play':s.math?'wave':'book',s.example?'Çözümlü örnek':inter?'Etkileşimli örnek':s.math?'Kavram':'Konu anlatımı',s.flag?B(I('flag')+'Sınav konusu','flags','priority'):'',icon('bookmark','mark:'+s.id,marked?'Kaydı kaldır':'Slaytı kaydet','iconbtn'+(marked?' marked':'')))+
+ '<h1>'+s.title+'</h1><p class="lead">'+s.intro+'</p></div>'+content+hint(s.main,s.example)+'</article>'+
+ foot(s.i||s.c?'prior':'',progress(s.i,num,'contents:'+s.c),'forward',s.i===num-1?(full(s.c)?'Test sonucu':'Bölüm testi'):'Sonraki')
+}
+function order(q,retry=false){
+ let seed=(q.index*29+q.c*11+17+(st.round[q.c]||0)*73+(retry?35:0))%997+1,a=[0,1,2,3];
+ for(let i=3;i>0;i--){seed=seed*48271%2147483647;let j=seed%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a
+}
+const qlabel=q=>q.c===5?'Karma deneme':'Bölüm '+(q.c+1)+' testi';
+function question(p){
+ let retry=p.mode==='retry',q=retry?questions[p.id]:listFor(p.c)[p.n],arr=order(q,retry),ans=retry?p.ans:st.answers[q.id],done=ans!=null,last=q.index===listFor(q.c).length-1;
+ let card='<article class="card quiz"><div>'+head(retry?'undo':'test',retry?'Yanlışları tekrar et':qlabel(q),'<small>• '+(retry?qlabel(q):'Soru '+(p.n+1)+' / '+listFor(p.c).length)+'</small>',retry?B('Listeye dön','errors','tool'):B(I('list')+'Sorular','qindex:'+q.c,'tool'))+'<h1>'+q.prompt+'</h1>'+(!retry&&st.earlier[q.id]!=null?'<small class="muted">Bu soru yenilendi. Önceki puanın korunuyor. Yeni soruyu alıştırma olarak çözebilirsin.</small>':'')+'</div><div class="options">'+arr.map((a,i)=>{
+ let [title,why]=q.items[a];return B('<span class="letter">'+alpha(i)+'</span><span>'+title+(done?'<small>'+why+'</small>':'')+'</span>'+(done&&(a===0||a===ans)?I(a===0?'done':'x',a===0?'teal':'red'):''),'choose:'+a,'opt '+(done?(a===0?'right':a===ans?'wrong':''):''),done?'disabled':'')
+ }).join('')+'</div><div class="between" role="status">'+(done?'<div class="verdict '+(ans===0?'teal':'red')+'">'+I(ans===0?'done':'info')+(ans===0?(retry?'Doğru! Tekrar listesinden çıkarıldı.':'Doğru cevap!'):'Doğru cevap '+alpha(arr.indexOf(0))+'. '+(retry?'Soruyu tekrar deneyebilirsin.':'Yanlışlarına eklendi.'))+'</div>'+B(I('book')+'Konuyu incele','explain:'+q.ref,'tool'):'<span class="muted">Gerekçeleri görmek için bir seçenek işaretle.</span>')+'</div></article>';
+ return card+(retry?'<div class="between navline">'+B(I('back')+'Yanlışlarım','errors','outline','id="prev"')+(done?(ans!==0?B('Yeniden dene','retry:'+q.id,'soft'):'')+B((st.errors.length?'Sıradaki yanlış':'Tekrarı bitir')+I('arrow'),'more:'+q.id,'primary','id="next"'):'')+'</div>':
+ foot(p.n?'question:'+q.c+':'+(p.n-1):p.c===5?'examintro':'slide:ex'+q.c,progress(q.index,listFor(q.c).length,'qindex:'+q.c),last?'finish:'+q.c:'question:'+q.c+':'+(q.index+1),last?(full(q.c)?'Sonucu gör':'Eksiklere dön'):'Sonraki soru',!done&&st.earlier[q.id]==null))
+}
+function qbuttons(c){return '<div class="score">'+listFor(c).map((q,i)=>B(i+1,'question:'+c+':'+i,answered(q)?correct(q)?'ok':'miss':'','title="'+(answered(q)?correct(q)?'Doğru':'Yanlış':'Boş')+'"')).join('')+'</div>'}
+const stat=(x,title,color='')=>'<div class="stat"><b class="'+color+'">'+x+'</b>'+title+'</div>';
+const actions=s=>'<div class="actions wrap">'+s+'</div>';
+function resultPage(c){
+ let list=listFor(c),n=list.filter(correct).length,total=list.length,miss=list.filter(q=>st.errors.includes(q.id)).length;
+ return '<article class="card">'+head('done',setTitle(c))+'<h1>'+(c===5?'Deneme':'Bölüm testi')+' sonucu</h1><div class="summary">'+stat('%'+Math.round(n/total*100),'Başarı')+stat(n+' / '+total,'Doğru','teal')+stat(total-n,'Yanlış','red')+'</div><p class="muted">Bu turdaki ilk cevapların puanlandı. Bir sorunun açıklamasını açmak için numarasını seç. Yanlışları tekrar çözmen bu sonucu değiştirmez.</p>'+qbuttons(c)+
+ actions(B('Tekrar çöz','reset:'+c,'outline')+(st.errors.length?B('Yanlışlarım ('+st.errors.length+')','errors','soft'):'')+B((c===5?'Derse dön':c===4?'Karma deneme':'Sonraki bölüm')+I('arrow'),c===5?'resume':c===4?'exam':'chapter:'+(c+1),'primary','id="next"'))+'</article>'
+}
+function examPage(){
+ let n=exam.filter(answered).length;
+ return '<article class="card">'+head('test','Karma deneme')+'<h1>Beş bölüm, 20 soru</h1><p class="lead">Her bölümden dört kavram sorusu var. Hesaplama gerekmiyor. Süre sınırı yok. Her seçimden sonra doğru cevabı ve diğer şıkların gerekçelerini göreceksin.</p>'+qbuttons(5)+hint('Bu alıştırma çoktan seçmeli sınav varsayımıyla hazırlandı. Gerçek sınavın biçimi ve kapsamı kesinleşmiş değil.')+actions(B(I('back')+'Derse dön','resume','outline')+B((full(5)?'Sonucu gör':n?'Devam et':'Denemeyi başlat')+I('arrow'),full(5)?'finish:5':'question:5:'+exam.findIndex(q=>!answered(q)),'primary','id="next"'))+'</article>'
+}
+function item(title,sub,act,cls='',end='right'){return B('<span>'+title+(sub?'<small>'+sub+'</small>':'')+'</span>'+I(end),act,cls)}
+function shelf(errors){
+ let list=errors?st.errors:st.marks,m=list.length;
+ return '<article class="card">'+head(errors?'undo':'bookmark','Çalışma alanı')+'<h1>'+(errors?'Yanlışlarım':'Kaydettiklerim')+' ('+m+')</h1><p class="lead">'+(errors?m?'İlk cevabın gizli. Doğru çözdüğün soru bu listeden çıkar, ilk test puanın korunur.':'Şu an tekrar bekleyen soru yok. Test ve deneme yanlışların burada toplanır.':m?'Kaydettiğin slaytlara buradan dönebilirsin.':'Slaytın sağ üstündeki yer imiyle daha sonra tekrarlamak istediğin konuları ekle.')+'</p>'+
+ actions(B(I('back')+'Derse dön','resume','outline')+(errors&&m?B('Tekrara başla '+I('arrow'),'retry:'+list[0],'primary'):''))+(m?'<div class="list">'+list.map(id=>{let q=questions[id],s=lessons[id];return errors?item(q.prompt,qlabel(q)+' · Soru '+(q.index+1),'retry:'+id):item(s.title,chapters[s.c].title,'slide:'+id)}).join('')+'</div>':'')+'</article>'
+}
+const quick=[
+ ['kapi','LSTM ve GRU','LSTM’de üç kapı ve ayrı hücre durumu var. GRU sıfırlama ve güncelleme kapılarıyla tek özet taşır.'],
+ ['word','CBOW ve Skip-Gram','CBOW komşulardan merkezi, Skip-Gram merkezden komşuları tahmin eder.'],
+ ['qkv','Q, K ve V','Q arananı belirtir, K eşleşmeyi sağlar, V içeriği taşır.'],
+ ['tr','Transformer','Kodlayıcı kaynağı işler. Çözücü, önceki çıktılara ve kaynağa bakarak üretir.'],
+ ['bert','BERT ve GPT','BERT iki yandan bağlam toplar. GPT önceki parçalarla devamını üretir.'],
+ ['ae','Autoencoder','Kodlayıcı sıkıştırır, darboğaz özeti taşır, çözücü yeniden oluşturur.'],
+ ['map','Kayıp ve hata haritası','Kayıp farkın büyüklüğünü özetler. Harita farkın yerini gösterir.'],
+ ['vae','AE ve VAE','Klasik AE tek bir kod verir. VAE olası kodların dağılımını tarif eder.'],
+ ['min','GAN minimax','D oyun değerini maksimize eder. G minimize eder ve sahte örneğin gerçek görünmesini ister.'],
+ ['cycle','Pix2Pix ve CycleGAN','Pix2Pix eşli görüntüler ister. CycleGAN eşleşmemiş iki grupta dönüşümü öğrenebilir.']
+];
+const refMath={
+ rnnf:['RNN · Gizli durum','h önceki ya da yeni özeti, x şimdiki girdiyi gösterir. W’ler ağırlıklardır. b eklenen sabittir. tanh sonucu sınırlar. Çıktı skoru yₜ = Wₕᵧ hₜ, ardından softmax ile olasılığa çevrilebilir.'],
+ kapi:['LSTM · Bellek','C hücre durumudur. f eski bilgiyi süzer, i yeni adayın ne kadar yazılacağını seçer. Çıkış kapısı o, hₜ = oₜ · tanh(Cₜ) yoluyla dışarı aktarılan bilgiyi ayarlar.'],
+ attf:['Attention · Ağırlıklar','QKᵀ sorguları anahtarlarla karşılaştırır. T satır ve sütunların yer değiştirmesidir. Anahtar boyutunun kareköküyle ölçekleme yapılır. Softmax ağırlıkları verir, bu ağırlıklar V’ye uygulanır.'],
+ loss:['Autoencoder · Yeniden oluşturma','X hedeftir, X′ yeniden oluşturulan çıktıdır. Criterion bir hata ölçütüdür. MSE farkların karelerinin ortalamasıdır.'],
+ map:['Hata haritası','Gözlenen X ile yeniden oluşturulan X′ arasındaki piksel farkları Y haritasını verir. Büyük mutlak farklar olası kusuru gösterir.'],
+ vae:['VAE · Dağılım','μ merkezdir. Standart gösterimde σ standart sapma, σ² varyanstır. Notta σ varyans diye geçiyor. ε rastgele örnektir. Kodlayıcı olası kodların dağılımını tarif eder.'],
+ disc:['Ayrımcı ve üretken modeller','P(Y ∣ X) girdiye göre sınıf olasılığıdır. P(X) verinin kendi dağılımıdır.'],
+ min:['GAN · Minimax','D maksimize, G minimize eder. x gerçek örnek, z rastgele girdi, G(z) sahte örnektir. D(G(z)) sahteye verilen gerçeklik puanıdır. E ortalamayı gösterir. İlk terim G’ye bağlı değildir. Sahteye verilen puan yükselince ikinci logaritmanın içi küçülür, oyun değeri düşer.']
+};
+function reviewSheet(){
+ dialog('Hızlı tekrar','<p>Karıştırdığın kavramı seçerek ilgili slayta dönebilirsin.</p>'+makeList(quick.map(([id,t,desc])=>item(t,desc,'slide:'+id)))+B('Formül notları · İsteğe bağlı '+I('right'),'notation','outline'))
+}
+function symbols(){
+ dialog('Formül notları',actions(B(I('back')+'Hızlı tekrara dön','formula','outline'))+'<p>Bu gösterimler kaynaktaki ifadeleri tanımak için burada. Çalışma sorularında işlem yapman gerekmiyor.</p>'+Object.entries(refMath).map(([id,[title,desc]])=>'<details class="symbols"><summary>'+title+'</summary><div class="math">'+(lessons[id].math||'P(Y ∣ X) ve P(X)')+'</div><p>'+desc+'</p></details>').join(''))
+}
+function fit(){let app=$('#app');app.className='';for(let c of ['tight','short'])if(app.offsetHeight+app.offsetTop+16>window.innerHeight)app.classList.add(c);drawSignal()}window.addEventListener('resize',fit);function render(){
+ shell();let p=st.page;
+ $('#app').innerHTML=p.mode==='slide'?lesson(lessons[p.id]):['quiz','retry'].includes(p.mode)?question(p):p.mode==='summary'?resultPage(p.c):p.mode==='exam'?examPage():shelf(p.mode==='errors');
+ $('#app h1').tabIndex=-1;calcGAN();fit()
+}
+
+function dialog(title,body){
+ modal.innerHTML='<div class="between dhead"><h2 id="dlgTitle">'+title+'</h2>'+icon('x','close','Kapat')+'</div><div class="dbody">'+body+'</div>';
+ if(!modal.open)modal.showModal();modal.scrollTop=0
+}
+const makeList=items=>'<div class="list">'+items.join('')+'</div>';
+function openContents(c){
+ if(c===5)return go('qindex:5');if(c<0)return dialog('Bölümler',makeList(chapters.map(x=>item(x.title,'Bölüm '+(x.id+1),'chapter:'+x.id))));
+ let ch=chapters[c];dialog(ch.title,makeList(ch.slides.map((s,i)=>item(pad(i+1)+'　'+s.title,s.flag?'<span class="red">Sınav konusu</span>':s.example?'Çözümlü örnek':String(s.body[0]).startsWith('~')?'Etkileşimli örnek':'','slide:'+s.id,st.page.id===s.id?'current':'',st.read[s.id]?'done':'right')).concat(item('Bölüm testi',ch.quiz.length+' soru','start:'+c))))
+}
+function go(action){
+ let [k,a,b]=action.split(':'),i=Number(a),p=st.page,c=getC(),s=lessons[p.id];
+ switch(k){
+ case 'chapter':if(c===i)openContents(i);else nav(resume(i));break;
+ case 'slide':slide(a);break;
+ case 'resume':slide(st.last);break;
+ case 'contents':openContents(i);break;
+ case 'prior':if(s.i)slide(chapters[c].slides[s.i-1].id);else if(c>0)slide('ex'+(c-1));break;
+ case 'forward':st.read[s.id]=true;if(s.i+1<chapters[c].slides.length)slide(chapters[c].slides[s.i+1].id);else go('start:'+c);break;
+ case 'start':case 'finish':if(full(i))summary(i);else quiz(i,listFor(i).findIndex(q=>!answered(q)));break;
+ case 'size':st.large=!st.large;save();shell();fit();break;
+ case 'theme':st.theme=st.theme==='light'?'dark':'light';save();shell();fit();break;
+ case 'wide':st.wide=!st.wide;save();shell();fit();break;
+ case 'screen':if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>go('wide'));else go('wide');break;
+ case 'mark':if(st.marks.includes(a))st.marks=st.marks.filter(id=>id!==a);else st.marks.push(a);save();shell();$('#app .iconbtn').outerHTML=icon('bookmark','mark:'+a,st.marks.includes(a)?'Kaydı kaldır':'Slaytı kaydet','iconbtn'+(st.marks.includes(a)?' marked':''));break;
+ case 'lab':st.labs[a]=+b;save();$('#lab').innerHTML=lab(a);fit();break;
+ case 'marks':case 'errors':nav({mode:k});break;
+ case 'exam':if(full(5))summary(5);else nav({mode:'exam',c:5});break;
+ case 'examintro':nav({mode:'exam',c:5});break;
+ case 'question':quiz(i,+b);break;
+ case 'choose':{
+ let retry=p.mode==='retry',q=retry?questions[p.id]:listFor(p.c)[p.n];
+ if(retry){if(p.ans!=null)return;p.ans=i;if(!i)st.errors=st.errors.filter(x=>x!==q.id)}
+ else{if(st.answers[q.id]!=null)return;st.answers[q.id]=i;if(i&&!st.errors.includes(q.id))st.errors.push(q.id);if(!i)st.errors=st.errors.filter(x=>x!==q.id)}
+ save();render();break}
+ case 'retry':nav({mode:'retry',id:a});break;
+ case 'more':if(st.errors.length){let index=(st.errors.indexOf(a)+1)%st.errors.length;go('retry:'+st.errors[index])}else go('errors');break;
+ case 'qindex':dialog(i===5?'Karma deneme':'Bölüm testi','<p>Yeşil doğru, kırmızı yanlış, gri ise henüz yanıtlanmamış soruları gösterir.</p>'+qbuttons(i)+actions(B(full(i)?'Sonucu gör':'İlk boş soruya git','finish:'+i,'primary')+(i<5?B('Slaytlar','contents:'+i,'outline'):'')));break;
+ case 'explain':{let r=lessons[a];dialog(r.title,'<p>'+r.intro+'</p>'+hint(r.main)+actions(B('Soruya dön','close','outline')+B('Slaytı aç','slide:'+a,'soft')));break}
+ case 'reset':dialog('Yeni tur başlatılsın mı?','<p>Bu testin önceki puanı ve cevapları silinir. Yanlışların doğru çözene kadar listede kalır. Diğer testler ve ders ilerlemen korunur.</p>'+actions(B('Vazgeç','close','outline')+B('Yeni tur','confirm:'+i,'primary')));break;
+ case 'confirm':listFor(i).forEach(q=>{delete st.answers[q.id];delete st.earlier[q.id]});st.round[i]=(st.round[i]||0)+1;quiz(i,0);break;
+ case 'formula':reviewSheet();break;
+ case 'notation':symbols();break;
+ case 'flags':dialog('Sınav konuları','<p>Notlardaki beş kırmızı kutu çalışma önceliğini gösteriyor. Sınavın kapsamı ve soru biçimi kesinleşmiş değil. Minimax için özellikle G ve D’nin hedeflerine odaklan.</p>'+flags.map(([label,ids],j)=>'<h3>'+I('flag','red')+' '+(j+1)+'. '+label+'</h3>'+makeList(ids.split(' ').map(id=>item(lessons[id].title,'','slide:'+id,'',st.read[id]?'done':'right')))).join(''));break;
+ case 'info':dialog('Kullanım ve kaynaklar',`
+ <p>Sağ üstteki güneş veya ay simgesiyle temayı değiştir. Aa düğmesiyle yazıları büyütebilir, sol üstteki panel simgesiyle menüyü gizleyebilirsin. Soldan bölüm seç. Üstteki bölüm adına tıklayarak slayt listesini aç. ← ve → ile ilerle, sorularda 1–4 tuşlarıyla seçim yap. Esc açık pencereyi kapatır.</p>
+ <p>“Sonraki” veya “Bölüm testi” ile geçtiğin slayt tamamlanır. Ders yüzdesi yalnızca slaytları kapsar. Hızlı tekrar menüsünün sonunda isteğe bağlı formül notları bulunur. Testleri ve denemeyi istediğin sırada çözebilirsin.</p>
+ <p>Yerel kayıt aynı tarayıcı profiline ve bu dosya yoluna bağlıdır. Dosyayı taşırsan, gizli pencere kullanırsan veya tarayıcı verilerini silersen eski ilerlemeye erişemeyebilirsin. Başka bir cihaza veri gönderilmez.</p>
+ <h3>Ders kaynağı</h3><p>Derin_Ogrenme_Final_Notlari.docx · Final Ders Notları. Kırmızı işaretler kaynaktaki başlıklara göre gruplandı. Sorular bu çalışma için hazırlandı. Örnekler gerçek bir model çalıştırmaz.</p>
+ <details><summary>Teknik ayrıntılar ve özgün makaleler</summary>
+ <p>Özgün mimari ve ölçekli dikkat için <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noreferrer">Attention Is All You Need</a> · Seçilen konumların oranı için <a href="https://arxiv.org/pdf/1810.04805#page=4" target="_blank" rel="noreferrer">BERT, bölüm 3.1</a></p>
+ <p>Varyans ve standart sapma ayrımı için <a href="https://arxiv.org/pdf/1312.6114#page=5" target="_blank" rel="noreferrer">Auto-Encoding Variational Bayes</a> · İki oyuncunun hedefleri için <a href="https://arxiv.org/pdf/1406.2661#page=3" target="_blank" rel="noreferrer">Generative Adversarial Nets</a> · Eleştirmen ve kararlılık için <a href="https://arxiv.org/abs/1701.07875" target="_blank" rel="noreferrer">Wasserstein GAN</a></p>
+ <p>Yalnızca bu dış kaynakları açmak için internet gerekir.</p></details>`);break;
+ case 'close':modal.close();break
+ }
+}
+document.addEventListener('click',e=>{let btn=e.target.closest('[data-act]');if(btn&&!btn.disabled)go(btn.dataset.act);else if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
+document.addEventListener('input',e=>{if(e.target.id==='gan'){st.labs.gan=+e.target.value;save();calcGAN()}});
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||modal.open||e.target.tagName==='INPUT'||e.repeat)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();$(e.key==='ArrowRight'?'#next':'#prev')?.click()}
+ if(/^[1-4]$/.test(e.key))document.querySelectorAll('.opt')[Number(e.key)-1]?.click()
+});
+save();render();
+</script></body></html>
